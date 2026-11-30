@@ -205,6 +205,7 @@ export default async function FirebaseTransactionsPage() {
               </p>
             </div>
 
+            <Link href="/firebase-statement" className="rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white">Download PDF statement</Link>
             <span className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold text-slate-600">
               {transactions.length} shown
             </span>
