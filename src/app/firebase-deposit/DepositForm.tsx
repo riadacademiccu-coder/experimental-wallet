@@ -122,100 +122,100 @@ export default function DepositForm() {
 
   if (state === "success") {
     return (
-      <section role="status" className="rounded-[32px] border border-emerald-400/20 bg-gradient-to-br from-emerald-400/[0.11] via-white/[0.045] to-cyan-400/[0.04] p-7 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-10">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-300 to-teal-400 text-3xl font-extrabold text-slate-950 shadow-xl shadow-emerald-500/10">
+      <section role="status" className="rounded-[32px] border border-blue-200 bg-gradient-to-br from-blue-100 via-white to-blue-100 p-7 shadow-lg shadow-blue-950/5 backdrop-blur-xl sm:p-10">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-700 to-blue-600 text-3xl font-extrabold text-white shadow-xl shadow-blue-900/10">
           ✓
         </div>
-        <p className="mt-8 text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-300">Deposit completed</p>
+        <p className="mt-8 text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">Deposit completed</p>
         <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Your wallet is credited.</h2>
-        <p className="mt-4 text-sm leading-7 text-slate-300">Your simulated deposit was applied successfully.</p>
-        <div className="mt-7 rounded-2xl border border-white/10 bg-slate-950/45 p-6">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Amount credited</p>
-          <p className="mt-3 text-4xl font-black tabular-nums text-emerald-300">৳{formatPoisha(creditedAmount ?? 0)}</p>
-          <div className="mt-6 h-px bg-white/10" />
-          <p className="mt-5 text-xs uppercase tracking-wider text-slate-400">Transaction ID</p>
-          <p className="mt-2 break-all font-mono text-xs leading-6 text-slate-200">{transactionId || "Available in transaction history"}</p>
+        <p className="mt-4 text-sm leading-7 text-slate-600">Your simulated deposit was applied successfully.</p>
+        <div className="mt-7 rounded-2xl border border-blue-100 bg-white p-6">
+          <p className="text-xs uppercase tracking-wider text-slate-500">Amount credited</p>
+          <p className="mt-3 text-4xl font-black tabular-nums text-blue-700">৳{formatPoisha(creditedAmount ?? 0)}</p>
+          <div className="mt-6 h-px bg-white" />
+          <p className="mt-5 text-xs uppercase tracking-wider text-slate-500">Transaction ID</p>
+          <p className="mt-2 break-all font-mono text-xs leading-6 text-slate-700">{transactionId || "Available in transaction history"}</p>
         </div>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/firebase-dashboard" className="rounded-2xl bg-gradient-to-r from-emerald-300 to-teal-400 px-6 py-3.5 text-sm font-extrabold text-slate-950 transition hover:brightness-110">Go to dashboard →</Link>
-          <Link href="/firebase-transactions" className="rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">View transactions</Link>
+          <Link href="/firebase-dashboard" className="rounded-2xl bg-gradient-to-r from-blue-700 to-blue-600 px-6 py-3.5 text-sm font-extrabold text-white transition hover:brightness-110">Go to dashboard →</Link>
+          <Link href="/firebase-transactions" className="rounded-2xl border border-blue-100 bg-white px-6 py-3.5 text-sm font-bold text-slate-900 transition hover:bg-blue-50">View transactions</Link>
         </div>
       </section>
     );
   }
 
   return (
-    <form onSubmit={submit} className="rounded-[32px] border border-white/10 bg-white/[0.055] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-9">
+    <form onSubmit={submit} className="rounded-[32px] border border-blue-100 bg-white p-6 shadow-lg shadow-blue-950/5 backdrop-blur-xl sm:p-9">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">Deposit details</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">Deposit details</p>
           <h2 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">Redeem your reference</h2>
-          <p className="mt-3 text-sm leading-7 text-slate-400">Use the exact details issued by your administrator.</p>
+          <p className="mt-3 text-sm leading-7 text-slate-500">Use the exact details issued by your administrator.</p>
         </div>
-        <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-bold text-emerald-300">BDT</div>
+        <div className="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-bold text-blue-700">BDT</div>
       </div>
 
       <div className="mt-8 space-y-6">
         <div>
-          <label htmlFor="deposit-sender" className="mb-2.5 block text-sm font-semibold text-slate-200">Test sender number</label>
+          <label htmlFor="deposit-sender" className="mb-2.5 block text-sm font-semibold text-slate-700">Test sender number</label>
           <input
             id="deposit-sender" type="tel" inputMode="numeric" autoComplete="off" placeholder="01XXXXXXXXX"
             required minLength={11} maxLength={11} disabled={locked} value={senderNumber}
             onChange={(event) => setSenderNumber(event.target.value)}
-            className="w-full rounded-2xl border border-white/10 bg-[#0a1525]/80 px-5 py-4 text-base text-white outline-none transition duration-200 placeholder:text-slate-600 focus:border-emerald-400/60 focus:ring-4 focus:ring-emerald-400/[0.07] disabled:opacity-60"
+            className="w-full rounded-2xl border border-blue-100 bg-white px-5 py-4 text-base text-slate-900 outline-none transition duration-200 placeholder:text-slate-600 focus:border-blue-300 focus:ring-4 focus:ring-blue-200 disabled:opacity-60"
           />
         </div>
 
         <div>
-          <label htmlFor="deposit-reference" className="mb-2.5 block text-sm font-semibold text-slate-200">Test transaction reference</label>
+          <label htmlFor="deposit-reference" className="mb-2.5 block text-sm font-semibold text-slate-700">Test transaction reference</label>
           <input
             id="deposit-reference" type="text" autoCapitalize="characters" autoComplete="off" spellCheck={false}
             placeholder="KBTEST-..." required maxLength={39} disabled={locked} value={reference}
             onChange={(event) => setReference(event.target.value.toUpperCase())}
-            className="w-full rounded-2xl border border-white/10 bg-[#0a1525]/80 px-5 py-4 font-mono text-sm text-white outline-none transition duration-200 placeholder:font-sans placeholder:text-slate-600 focus:border-emerald-400/60 focus:ring-4 focus:ring-emerald-400/[0.07] disabled:opacity-60"
+            className="w-full rounded-2xl border border-blue-100 bg-white px-5 py-4 font-mono text-sm text-slate-900 outline-none transition duration-200 placeholder:font-sans placeholder:text-slate-600 focus:border-blue-300 focus:ring-4 focus:ring-blue-200 disabled:opacity-60"
           />
           <p className="mt-2 text-xs leading-5 text-slate-500">The reference begins with KBTEST- and can be used once.</p>
         </div>
 
         <div>
-          <label htmlFor="deposit-amount" className="mb-2.5 block text-sm font-semibold text-slate-200">Exact amount</label>
-          <div className="flex items-center rounded-2xl border border-white/10 bg-[#0a1525]/80 transition focus-within:border-emerald-400/60 focus-within:ring-4 focus-within:ring-emerald-400/[0.07]">
-            <span className="pl-5 text-2xl font-bold text-emerald-300" aria-hidden="true">৳</span>
+          <label htmlFor="deposit-amount" className="mb-2.5 block text-sm font-semibold text-slate-700">Exact amount</label>
+          <div className="flex items-center rounded-2xl border border-blue-100 bg-white transition focus-within:border-blue-300 focus-within:ring-4 focus-within:ring-blue-200">
+            <span className="pl-5 text-2xl font-bold text-blue-700" aria-hidden="true">৳</span>
             <input
               id="deposit-amount" type="text" inputMode="decimal" autoComplete="off" placeholder="0.00"
               required maxLength={8} disabled={locked} value={amount}
               onChange={(event) => setAmount(event.target.value)}
-              className="min-w-0 w-full bg-transparent px-4 py-4 text-xl font-bold tabular-nums text-white outline-none placeholder:text-slate-600 disabled:opacity-60"
+              className="min-w-0 w-full bg-transparent px-4 py-4 text-xl font-bold tabular-nums text-slate-900 outline-none placeholder:text-slate-600 disabled:opacity-60"
             />
           </div>
           <p className="mt-2 text-xs leading-5 text-slate-500">Allowed range: ৳0.01–৳10,000.00</p>
         </div>
       </div>
 
-      <label className="mt-7 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-slate-950/40 p-5">
+      <label className="mt-7 flex cursor-pointer items-start gap-3 rounded-2xl border border-blue-100 bg-white p-5">
         <input
           type="checkbox" checked={confirmed} disabled={locked}
           onChange={(event) => setConfirmed(event.target.checked)}
-          className="mt-1 h-4 w-4 shrink-0 accent-emerald-400"
+          className="mt-1 h-4 w-4 shrink-0 accent-blue-700"
         />
-        <span className="text-sm leading-6 text-slate-300">I confirm the sender number, reference, and amount match my admin-issued test details.</span>
+        <span className="text-sm leading-6 text-slate-600">I confirm the sender number, reference, and amount match my admin-issued test details.</span>
       </label>
 
       {message && (
-        <div role="alert" className="mt-6 rounded-2xl border border-amber-400/25 bg-amber-400/10 p-5 text-sm leading-7 text-amber-100">
+        <div role="alert" className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-800">
           {message}
         </div>
       )}
 
       <button
         type="submit" disabled={locked || !confirmed}
-        className="mt-7 flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-400 px-6 py-4 font-extrabold text-[#07101e] shadow-xl shadow-emerald-500/10 transition duration-300 hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-7 flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-blue-700 via-blue-700 to-blue-600 px-6 py-4 font-extrabold text-white shadow-xl shadow-blue-900/10 transition duration-300 hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {state === "submitting" ? "Verifying reference..." : state === "uncertain" ? "Check transaction history first" : "Verify & credit wallet →"}
       </button>
 
       {state === "uncertain" && (
-        <Link href="/firebase-transactions" className="mt-5 block text-center text-sm font-semibold text-emerald-300 underline underline-offset-4">
+        <Link href="/firebase-transactions" className="mt-5 block text-center text-sm font-semibold text-blue-700 underline underline-offset-4">
           View your transaction history
         </Link>
       )}

@@ -43,7 +43,7 @@ export default async function FirebaseDashboardPage() {
     account?.user_id !== user.uid
   ) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F8FAFC] p-6 text-[#172554]">
+      <main className="flex min-h-screen items-center justify-center bg-[#F8FAFC] p-6 text-slate-900">
         <div className="w-full max-w-md rounded-[26px] border border-slate-200 bg-white p-8 text-center shadow-sm">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
             <Icon name="shield" className="h-7 w-7" />

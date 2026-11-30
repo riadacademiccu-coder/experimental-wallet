@@ -35,7 +35,7 @@ function friendlyError(error: unknown): string {
 }
 
 const inputClass =
-  "w-full rounded-2xl border border-slate-200/90 bg-slate-50/80 px-4 py-3.5 text-[15px] text-slate-950 outline-none transition-all duration-300 placeholder:text-slate-400 hover:border-slate-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10";
+  "w-full rounded-2xl border border-blue-100 bg-slate-50/80 px-4 py-3.5 text-[15px] text-slate-950 outline-none transition-all duration-300 placeholder:text-slate-500 hover:border-blue-200 focus:border-blue-300 focus:bg-white focus:ring-4 focus:ring-blue-200";
 
 export default function FirebaseSignupPage() {
   const [fullName, setFullName] = useState("");
@@ -121,14 +121,14 @@ export default function FirebaseSignupPage() {
   }
 
   return (
-    <main className="relative isolate min-h-screen overflow-hidden bg-[#070e1c] text-slate-900">
+    <main className="relative isolate min-h-screen overflow-hidden bg-[#F8FAFC] text-slate-900">
       {/* Ambient aurora background; no images or extra packages needed. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse at 10% 18%, rgba(16,185,129,.20), transparent 35%), radial-gradient(ellipse at 92% 4%, rgba(56,189,248,.14), transparent 34%), radial-gradient(ellipse at 55% 100%, rgba(99,102,241,.20), transparent 50%), linear-gradient(145deg, #070e1c 15%, #0a1729 58%, #101c31 100%)",
+            "radial-gradient(ellipse at 10% 18%, rgba(37,99,235,.20), transparent 35%), radial-gradient(ellipse at 92% 4%, rgba(56,189,248,.14), transparent 34%), radial-gradient(ellipse at 55% 100%, rgba(147,197,253,.20), transparent 50%), linear-gradient(145deg, #F8FAFC 15%, #EAF2FF 58%, #F8FAFC 100%)",
         }}
       />
       <div
@@ -136,17 +136,17 @@ export default function FirebaseSignupPage() {
         className="pointer-events-none absolute inset-0 -z-10 opacity-25"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(255,255,255,.17) 0.65px, transparent 0.65px)",
+            "radial-gradient(rgba(37,99,235,.13) 0.65px, transparent 0.65px)",
           backgroundSize: "26px 26px",
         }}
       />
-      <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-1/4 -z-10 h-80 w-80 rounded-full bg-emerald-400/10 blur-[100px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-12 -z-10 h-96 w-96 rounded-full bg-indigo-400/15 blur-[110px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-1/4 -z-10 h-80 w-80 rounded-full bg-blue-50 blur-[100px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-12 -z-10 h-96 w-96 rounded-full bg-blue-50 blur-[110px]" />
 
       <div className="mx-auto flex min-h-screen w-full max-w-[1440px] flex-col px-5 sm:px-8 lg:px-12">
         <header className="flex items-center justify-between gap-4 py-7 sm:py-9">
-          <Link href="/" className="group inline-flex items-center gap-3 text-white">
-            <span className="flex h-11 w-11 items-center justify-center rounded-[15px] border border-white/20 bg-gradient-to-br from-emerald-300 to-teal-500 font-black text-[#06251c] shadow-[0_8px_25px_rgba(16,185,129,.20)] transition-transform duration-300 group-hover:-rotate-6">
+          <Link href="/" className="group inline-flex items-center gap-3 text-slate-900">
+            <span className="flex h-11 w-11 items-center justify-center rounded-[15px] border border-blue-100 bg-gradient-to-br from-blue-700 to-blue-600 font-black text-white shadow-[0_8px_25px_rgba(37,99,235,.20)] transition-transform duration-300 group-hover:-rotate-6">
               KB
             </span>
             <span>
@@ -156,7 +156,7 @@ export default function FirebaseSignupPage() {
 
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white/90 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300/40 hover:bg-white/10 sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-xs font-semibold text-slate-900 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50 sm:text-sm"
           >
             <span aria-hidden="true">←</span>
             Back to home
@@ -167,31 +167,31 @@ export default function FirebaseSignupPage() {
           {/* Editorial welcome section: deliberately no balance card. */}
           <section className="relative hidden min-h-[620px] flex-col justify-center lg:flex">
             <div className="relative z-10 max-w-[610px]">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-200 backdrop-blur-lg">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_14px_rgba(110,231,183,.95)]" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-blue-700 backdrop-blur-lg">
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-500 shadow-[0_0_14px_rgba(37,99,235,.95)]" />
                 A fresh way to explore finance
               </div>
 
-              <h1 className="mt-8 max-w-[610px] text-5xl font-extrabold leading-[1.1] tracking-[-0.055em] text-white xl:text-[68px]">
+              <h1 className="mt-8 max-w-[610px] text-5xl font-extrabold leading-[1.1] tracking-[-0.055em] text-slate-900 xl:text-[68px]">
                 A beautiful start to your
-                <span className="mt-2 block bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent">
+                <span className="mt-2 block bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700 bg-clip-text text-transparent">
                   digital journey.
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-[470px] text-[16px] leading-8 text-slate-300/80 xl:text-[17px]">
+              <p className="mt-7 max-w-[470px] text-[16px] leading-8 text-slate-600 xl:text-[17px]">
                 Everything you need for a cleaner, calmer experience.
                 Thoughtfully designed from the first click.
               </p>
 
               <div className="mt-10 flex flex-wrap gap-3">
-                <span className="rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-medium text-slate-200 backdrop-blur-md">
+                <span className="rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-medium text-slate-700 backdrop-blur-md">
                   ✦ Beautifully simple
                 </span>
-                <span className="rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-medium text-slate-200 backdrop-blur-md">
+                <span className="rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-medium text-slate-700 backdrop-blur-md">
                   ✦ Made for exploring
                 </span>
-                <span className="rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-medium text-slate-200 backdrop-blur-md">
+                <span className="rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-medium text-slate-700 backdrop-blur-md">
                   ✦ Easy to navigate
                 </span>
               </div>
@@ -199,27 +199,27 @@ export default function FirebaseSignupPage() {
 
             {/* Abstract orbit artwork instead of a balance card. */}
             <div aria-hidden="true" className="relative mt-10 h-[225px] w-full max-w-[530px]">
-              <div className="absolute left-10 top-8 h-48 w-48 rounded-full bg-emerald-400/15 blur-[75px]" />
-              <div className="absolute left-14 top-0 h-[210px] w-[390px] -rotate-12 rounded-[100%] border border-emerald-300/20" />
-              <div className="absolute left-14 top-4 h-[175px] w-[390px] rotate-12 rounded-[100%] border border-cyan-300/20" />
-              <div className="absolute left-28 top-0 h-44 w-44 rounded-full border border-white/10 bg-gradient-to-br from-emerald-300/25 via-teal-200/10 to-transparent shadow-[inset_0_0_40px_rgba(110,231,183,.07),0_0_70px_rgba(16,185,129,.10)] backdrop-blur-xl" />
-              <div className="absolute left-[167px] top-[49px] flex h-24 w-24 items-center justify-center rounded-[30px] border border-emerald-200/30 bg-gradient-to-br from-emerald-200/30 to-cyan-500/10 text-4xl font-black tracking-tighter text-emerald-100 shadow-2xl shadow-emerald-900/30 backdrop-blur-xl">
+              <div className="absolute left-10 top-8 h-48 w-48 rounded-full bg-blue-50 blur-[75px]" />
+              <div className="absolute left-14 top-0 h-[210px] w-[390px] -rotate-12 rounded-[100%] border border-blue-200" />
+              <div className="absolute left-14 top-4 h-[175px] w-[390px] rotate-12 rounded-[100%] border border-blue-200" />
+              <div className="absolute left-28 top-0 h-44 w-44 rounded-full border border-blue-100 bg-gradient-to-br from-blue-100 via-blue-100 to-transparent shadow-[inset_0_0_40px_rgba(37,99,235,.07),0_0_70px_rgba(37,99,235,.10)] backdrop-blur-xl" />
+              <div className="absolute left-[167px] top-[49px] flex h-24 w-24 items-center justify-center rounded-[30px] border border-blue-200 bg-gradient-to-br from-blue-100 to-blue-100 text-4xl font-black tracking-tighter text-blue-700 shadow-2xl shadow-blue-900/10 backdrop-blur-xl">
                 K
               </div>
-              <div className="absolute left-[84px] top-[15px] h-3 w-3 rounded-full bg-emerald-300 shadow-[0_0_20px_rgba(110,231,183,.9)]" />
-              <div className="absolute left-[390px] top-[165px] h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(103,232,249,.75)]" />
+              <div className="absolute left-[84px] top-[15px] h-3 w-3 rounded-full bg-blue-500 shadow-[0_0_20px_rgba(37,99,235,.9)]" />
+              <div className="absolute left-[390px] top-[165px] h-2.5 w-2.5 rounded-full bg-blue-500 shadow-[0_0_18px_rgba(37,99,235,.75)]" />
             </div>
 
           </section>
 
           <section className="w-full">
-            <div className="rounded-[30px] border border-white/20 bg-white/[0.96] p-6 shadow-[0_36px_100px_rgba(0,0,0,.35)] backdrop-blur-2xl sm:rounded-[36px] sm:p-9 xl:p-11">
+            <div className="rounded-[30px] border border-blue-100 bg-white p-6 shadow-[0_18px_60px_rgba(30,64,175,.10)] backdrop-blur-2xl sm:rounded-[36px] sm:p-9 xl:p-11">
               {complete ? (
                 <div className="py-10">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-[22px] bg-emerald-50 text-3xl font-bold text-emerald-600 ring-1 ring-emerald-100">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-[22px] bg-blue-50 text-3xl font-bold text-blue-700 ring-1 ring-blue-100">
                     ✓
                   </div>
-                  <p className="mt-8 text-xs font-bold uppercase tracking-[0.24em] text-emerald-600">Welcome aboard</p>
+                  <p className="mt-8 text-xs font-bold uppercase tracking-[0.24em] text-blue-700">Welcome aboard</p>
                   <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950">You&apos;re all set.</h2>
                   <p className="mt-5 text-sm leading-7 text-slate-600">
                     Your new account has been created successfully.
@@ -231,19 +231,19 @@ export default function FirebaseSignupPage() {
                   <p className="mt-4 text-sm leading-7 text-slate-500">
                     We&apos;ll connect the Firebase login page next.
                   </p>
-                  <Link href="/" className="mt-8 inline-flex items-center justify-center rounded-2xl bg-slate-950 px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800">
+                  <Link href="/" className="mt-8 inline-flex items-center justify-center rounded-2xl bg-blue-700 px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-800">
                     Return to homepage <span aria-hidden="true" className="ml-2">↗</span>
                   </Link>
                 </div>
               ) : (
                 <>
                   <div className="mb-8">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.17em] text-emerald-700 ring-1 ring-emerald-100">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.17em] text-blue-700 ring-1 ring-blue-100">
+                      <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
                       Your next chapter
                     </div>
                     <h2 className="mt-5 text-[32px] font-extrabold tracking-[-0.04em] text-slate-950 sm:text-[38px]">
-                      Create your account<span className="text-emerald-500">.</span>
+                      Create your account<span className="text-blue-700">.</span>
                     </h2>
                     <p className="mt-2 text-sm leading-7 text-slate-500">
                       A few details, and your new experience begins.
@@ -298,7 +298,7 @@ export default function FirebaseSignupPage() {
                           type="button"
                           onClick={() => setShowPassword((value) => !value)}
                           aria-label={showPassword ? "Hide password" : "Show password"}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg px-1 text-xs font-bold text-emerald-700 transition-colors hover:text-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+                          className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg px-1 text-xs font-bold text-blue-700 transition-colors hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                         >
                           {showPassword ? "Hide" : "Show"}
                         </button>
@@ -329,7 +329,7 @@ export default function FirebaseSignupPage() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="group mt-2 flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 px-5 py-4 text-[15px] font-extrabold text-slate-950 shadow-[0_14px_30px_rgba(16,185,129,.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_34px_rgba(16,185,129,.30)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                      className="group mt-2 flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-700 to-blue-600 px-5 py-4 text-[15px] font-extrabold text-white shadow-[0_14px_30px_rgba(37,99,235,.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_34px_rgba(37,99,235,.30)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                     >
                       {loading ? "Creating your account..." : "Create free account"}
                       {!loading && <span aria-hidden="true" className="text-lg transition-transform duration-300 group-hover:translate-x-1">→</span>}
@@ -339,7 +339,7 @@ export default function FirebaseSignupPage() {
                 </>
               )}
             </div>
-            <p className="mt-6 text-center text-xs tracking-wide text-slate-400/70">
+            <p className="mt-6 text-center text-xs tracking-wide text-slate-500">
               © {new Date().getFullYear()} Kids Bank Ltd
             </p>
           </section>

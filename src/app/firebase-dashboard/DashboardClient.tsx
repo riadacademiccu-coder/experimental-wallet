@@ -96,9 +96,14 @@ export function DashboardNavigation({ active }: { active: NavigationItem }) {
   return (
     <nav
       aria-label="Main navigation"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] shadow-[0_-8px_28px_rgba(15,23,42,0.06)] backdrop-blur-xl sm:inset-x-auto sm:bottom-5 sm:left-1/2 sm:w-[min(680px,calc(100%-2rem))] sm:-translate-x-1/2 sm:rounded-2xl sm:border sm:px-3 sm:pb-3"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] shadow-[0_-8px_28px_rgba(15,23,42,0.06)] backdrop-blur-xl sm:inset-x-auto sm:bottom-5 sm:left-1/2 sm:w-[min(680px,calc(100%-2rem))] sm:-translate-x-1/2 sm:rounded-2xl sm:border sm:px-3 sm:pb-3 lg:inset-y-0 lg:left-0 lg:right-auto lg:flex lg:w-60 lg:translate-x-0 lg:flex-col lg:rounded-none lg:border-0 lg:border-r lg:border-blue-100 lg:bg-[#EAF2FF] lg:px-4 lg:py-7 lg:shadow-none"
     >
-      <div className="mx-auto flex max-w-xl items-center justify-between gap-1">
+      <Link href="/firebase-dashboard" className="mb-10 hidden items-center gap-3 px-2 lg:flex">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-700 text-sm font-black text-white">KB</span>
+        <span><span className="block text-sm font-extrabold text-slate-900">Kids Bank Ltd</span><span className="block text-xs text-slate-500">Digital wallet</span></span>
+      </Link>
+      <p className="mb-3 hidden px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500 lg:block">Workspace</p>
+      <div className="mx-auto flex max-w-xl items-center justify-between gap-1 lg:mx-0 lg:w-full lg:flex-col lg:items-stretch lg:gap-2">
         {items.map((item) => {
           const selected = item.id === active;
           return (
@@ -106,13 +111,29 @@ export function DashboardNavigation({ active }: { active: NavigationItem }) {
               key={item.id}
               href={item.href}
               aria-current={selected ? "page" : undefined}
-              className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-semibold transition-colors sm:py-2.5 sm:text-[11px] ${selected ? "bg-sky-50 text-sky-600" : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"}`}
+              className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-semibold transition-colors sm:py-2.5 sm:text-[11px] lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:py-3 lg:text-sm ${selected ? "bg-white text-blue-700 shadow-sm" : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"}`}
             >
               <Icon name={item.icon} className="h-5 w-5" />
               <span>{item.label}</span>
             </Link>
           );
         })}
+      </div>
+      <div className="mt-8 hidden space-y-2 border-t border-blue-200 pt-6 lg:block">
+        {[
+          { label: "Deposit", href: "/firebase-deposit", icon: "deposit" },
+          { label: "Withdraw", href: "/firebase-withdraw", icon: "withdraw" },
+          { label: "Transactions", href: "/firebase-transactions", icon: "statement" },
+          { label: "Profile", href: "/firebase-profile", icon: "user" },
+        ].map((item) => (
+          <Link key={item.href} href={item.href} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-white hover:text-blue-700">
+            <Icon name={item.icon as IconName} className="h-5 w-5" />{item.label}
+          </Link>
+        ))}
+      </div>
+      <div className="mt-auto hidden rounded-xl border border-blue-200 bg-white/80 p-4 lg:block">
+        <div className="flex items-center gap-2 text-xs font-bold text-blue-700"><Icon name="shield" className="h-4 w-4" /> Simulated wallet</div>
+        <p className="mt-2 text-xs leading-5 text-slate-500">Test funds only. No real money or payments.</p>
       </div>
     </nav>
   );
@@ -169,15 +190,15 @@ export default function DashboardClient({
   const initials = getInitials(fullName);
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-[#172554]">
-      <div className="mx-auto w-full max-w-5xl px-4 pb-32 pt-4 sm:px-6 sm:pt-7 lg:px-8">
+    <main className="min-h-screen bg-[#F8FAFC] text-slate-900 lg:pl-60">
+      <div className="mx-auto w-full max-w-5xl px-4 pb-32 pt-4 sm:px-6 sm:pt-7 lg:px-8 lg:pb-12">
         <header className="flex items-center justify-between gap-4">
           <Link href="/firebase-dashboard" className="flex min-w-0 items-center gap-3" aria-label="Kids Bank Ltd home">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sky-500 text-sm font-black text-white shadow-sm shadow-sky-500/20">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-700 text-sm font-black text-white shadow-sm shadow-blue-900/10">
               KB
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-base font-extrabold tracking-tight text-[#172554] sm:text-lg">Kids Bank Ltd</span>
+              <span className="block truncate text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">Kids Bank Ltd</span>
               <span className="block text-[10px] font-bold uppercase tracking-[0.17em] text-slate-400">Digital wallet</span>
             </span>
           </Link>
@@ -195,7 +216,7 @@ export default function DashboardClient({
             <Link
               href="/firebase-profile"
               aria-label="Open profile and settings"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-sky-100 bg-sky-100 text-xs font-extrabold text-sky-700 transition hover:bg-sky-200"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-blue-100 bg-blue-100 text-xs font-extrabold text-blue-700 transition hover:bg-blue-200"
             >
               {initials}
             </Link>
@@ -204,7 +225,7 @@ export default function DashboardClient({
 
         <section className="mt-8 sm:mt-10">
           <p className="text-sm font-semibold text-slate-500">Your wallet at a glance</p>
-          <h1 className="mt-1.5 text-[27px] font-extrabold tracking-tight text-[#172554] sm:text-3xl">
+          <h1 className="mt-1.5 text-[27px] font-extrabold tracking-tight text-slate-900 sm:text-3xl">
             Welcome back, {firstName}!
           </h1>
           <p className="mt-2 text-sm leading-6 text-slate-500">
@@ -213,15 +234,15 @@ export default function DashboardClient({
         </section>
 
         <section id="account-balance" aria-label="Account balance" className="mt-7 scroll-mt-6">
-          <div className="relative isolate overflow-hidden rounded-[26px] border border-sky-100 bg-gradient-to-br from-[#E0F2FE] via-white to-[#F0F9FF] p-6 shadow-[0_14px_40px_rgba(14,165,233,0.08)] sm:rounded-[28px] sm:p-8">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full border border-sky-200/70" />
-            <div aria-hidden="true" className="pointer-events-none absolute -right-5 -top-9 h-40 w-40 rounded-full bg-sky-200/25 blur-2xl" />
+          <div className="relative isolate overflow-hidden rounded-[26px] border border-blue-100 bg-gradient-to-br from-[#DCEAFF] via-[#EAF2FF] to-[#EFF6FF] p-6 shadow-[0_14px_40px_rgba(14,165,233,0.08)] sm:rounded-[28px] sm:p-8">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full border border-blue-200" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-5 -top-9 h-40 w-40 rounded-full bg-blue-50 blur-2xl" />
 
             <div className="relative">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-semibold text-slate-600">Available balance</p>
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full border border-sky-200 bg-white/75 px-3 py-1.5 text-[10px] font-extrabold tracking-wide text-sky-800">
+                  <span className="rounded-full border border-blue-200 bg-white/75 px-3 py-1.5 text-[10px] font-extrabold tracking-wide text-blue-800">
                     {currency} · ৳
                   </span>
                   <button
@@ -229,24 +250,24 @@ export default function DashboardClient({
                     onClick={() => setBalanceVisible((visible) => !visible)}
                     aria-label={balanceVisible ? "Hide balance" : "Show balance"}
                     title={balanceVisible ? "Hide balance" : "Show balance"}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-sky-200 bg-white/80 text-sky-700 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-blue-200 bg-white/80 text-blue-700 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                   >
                     <Icon name={balanceVisible ? "eyeOff" : "eye"} className="h-[18px] w-[18px]" />
                   </button>
                 </div>
               </div>
 
-              <p className="mt-6 break-words text-[34px] font-extrabold leading-tight tracking-tight text-[#172554] tabular-nums sm:text-5xl">
+              <p className="mt-6 break-words text-[34px] font-extrabold leading-tight tracking-tight text-blue-700 tabular-nums sm:text-5xl">
                 {balanceVisible ? availableBalance : "৳ ••••••"}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-sky-200/80 pt-4">
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-blue-200 pt-4">
                 <div>
-                  <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-sky-800/70">Kids Bank Ltd</p>
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-800">Kids Bank Ltd</p>
                   <p className="mt-1 text-xs font-medium text-slate-500">Member wallet · {currency}</p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-bold text-emerald-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
                   Active
                 </span>
               </div>
@@ -255,15 +276,15 @@ export default function DashboardClient({
         </section>
 
         <section aria-label="Wallet offer" className="mt-4">
-          <div className="flex items-center gap-3 rounded-2xl border border-sky-100 bg-white px-4 py-3.5 shadow-[0_4px_18px_rgba(15,23,42,0.025)] sm:px-5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+          <div className="flex items-center gap-3 rounded-2xl border border-blue-100 bg-white px-4 py-3.5 shadow-[0_4px_18px_rgba(15,23,42,0.025)] sm:px-5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
               <Icon name="sparkles" className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-[#172554]">A simpler way to move money</p>
+              <p className="text-sm font-bold text-slate-900">A simpler way to move money</p>
               <p className="mt-0.5 text-xs text-slate-500">Send funds to another Kids Bank member.</p>
             </div>
-            <Link href="/firebase-transfer" className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-sky-600 transition hover:text-sky-700">
+            <Link href="/firebase-transfer" className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-blue-700 transition hover:text-blue-700">
               Transfer <Icon name="arrowRight" className="h-4 w-4" />
             </Link>
           </div>
@@ -272,7 +293,7 @@ export default function DashboardClient({
         <section aria-labelledby="quick-actions-heading" className="mt-8">
           <div className="flex items-end justify-between gap-3">
             <div>
-              <h2 id="quick-actions-heading" className="text-lg font-extrabold tracking-tight text-[#172554]">Quick Actions</h2>
+              <h2 id="quick-actions-heading" className="text-lg font-extrabold tracking-tight text-slate-900">Quick Actions</h2>
               <p className="mt-1 text-xs text-slate-500">Your most-used wallet tools.</p>
             </div>
           </div>
@@ -281,10 +302,10 @@ export default function DashboardClient({
             {quickActions.map((action) => {
               const content = (
                 <>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sky-100 text-sky-700 transition group-hover:bg-sky-200">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 text-blue-700 transition group-hover:bg-blue-200">
                     <Icon name={action.icon} className="h-5 w-5" />
                   </span>
-                  <span className="mt-2 text-center text-[11px] font-bold leading-tight text-[#172554] sm:text-sm">
+                  <span className="mt-2 text-center text-[11px] font-bold leading-tight text-slate-900 sm:text-sm">
                     {action.label}
                   </span>
                   {!action.href && <span className="mt-1 text-center text-[9px] font-semibold text-slate-400 sm:text-[10px]">Not available</span>}
@@ -295,7 +316,7 @@ export default function DashboardClient({
                 <Link
                   key={action.label}
                   href={action.href}
-                  className="group flex min-h-[104px] flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-1.5 py-4 shadow-[0_3px_12px_rgba(15,23,42,0.025)] transition duration-200 hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-[0_8px_22px_rgba(14,165,233,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 sm:min-h-[116px]"
+                  className="group flex min-h-[104px] flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-1.5 py-4 shadow-[0_3px_12px_rgba(15,23,42,0.025)] transition duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[0_8px_22px_rgba(14,165,233,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:min-h-[116px]"
                 >
                   {content}
                 </Link>
@@ -318,7 +339,7 @@ export default function DashboardClient({
         <section id="more-services" aria-labelledby="more-services-heading" className="mt-9 scroll-mt-6">
           <div className="flex items-end justify-between gap-3">
             <div>
-              <h2 id="more-services-heading" className="text-lg font-extrabold tracking-tight text-[#172554]">More Services</h2>
+              <h2 id="more-services-heading" className="text-lg font-extrabold tracking-tight text-slate-900">More Services</h2>
               <p className="mt-1 text-xs text-slate-500">Everyday services, all in one place.</p>
             </div>
           </div>
@@ -327,7 +348,7 @@ export default function DashboardClient({
             {services.map((service) => {
               const tile = (
                 <>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-50 text-sky-700 transition group-hover:bg-sky-100">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 transition group-hover:bg-blue-100">
                     <Icon name={service.icon} className="h-5 w-5" />
                   </span>
                   <span className="mt-2 text-center text-[10px] font-semibold leading-snug text-slate-700 sm:text-xs">
@@ -343,12 +364,12 @@ export default function DashboardClient({
                 <Link
                   key={service.label}
                   href={service.href}
-                  className="group flex min-w-0 flex-col items-center rounded-2xl px-1 py-2 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                  className="group flex min-w-0 flex-col items-center rounded-2xl border border-blue-100 bg-white px-1 py-3 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                 >
                   {tile}
                 </Link>
               ) : (
-                <div key={service.label} aria-disabled="true" className="flex min-w-0 cursor-not-allowed flex-col items-center rounded-2xl px-1 py-2">
+                <div key={service.label} aria-disabled="true" className="flex min-w-0 cursor-not-allowed flex-col items-center rounded-2xl border border-blue-100 bg-white px-1 py-3">
                   {tile}
                 </div>
               );
@@ -358,7 +379,7 @@ export default function DashboardClient({
           <div className="mt-6">
             <Link
               href="/firebase-services"
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-sky-200 bg-white px-4 py-3 text-sm font-bold text-sky-700 transition hover:border-sky-300 hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm font-bold text-blue-700 transition hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               View More Services <Icon name="arrowRight" className="h-4 w-4" />
             </Link>

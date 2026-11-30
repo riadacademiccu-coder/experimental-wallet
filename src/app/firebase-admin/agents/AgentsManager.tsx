@@ -230,35 +230,35 @@ export default function AgentsManager({ initialAgents }: Props) {
   }
 
   const busy = creating || acting;
-  const inputClass = "w-full rounded-2xl border border-white/10 bg-[#0b1727] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-emerald-400/50 focus:ring-4 focus:ring-emerald-400/10 disabled:opacity-50";
+  const inputClass = "w-full rounded-2xl border border-blue-100 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-blue-300 focus:ring-4 focus:ring-blue-200 disabled:opacity-50";
 
   return (
     <div className="space-y-7">
       <section className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-[26px] border border-emerald-400/15 bg-gradient-to-br from-emerald-400/[0.12] to-teal-400/[0.03] p-6 backdrop-blur-xl">
-          <p className="text-sm font-semibold text-emerald-200">Active & verified</p>
-          <p className="mt-4 text-4xl font-extrabold tabular-nums text-emerald-300">{activeCount}</p>
-          <p className="mt-2 text-xs text-emerald-200/60">Available for new withdrawal requests</p>
+        <div className="rounded-[26px] border border-blue-200 bg-gradient-to-br from-blue-100 to-blue-100 p-6 backdrop-blur-xl">
+          <p className="text-sm font-semibold text-emerald-700">Active & verified</p>
+          <p className="mt-4 text-4xl font-extrabold tabular-nums text-blue-700">{activeCount}</p>
+          <p className="mt-2 text-xs text-blue-700">Available for new withdrawal requests</p>
         </div>
-        <div className="rounded-[26px] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-xl">
-          <p className="text-sm font-semibold text-slate-300">Verified agents</p>
+        <div className="rounded-[26px] border border-blue-100 bg-white p-6 backdrop-blur-xl">
+          <p className="text-sm font-semibold text-slate-600">Verified agents</p>
           <p className="mt-4 text-4xl font-extrabold tabular-nums">{verifiedCount}</p>
           <p className="mt-2 text-xs text-slate-500">Approved identity and details</p>
         </div>
-        <div className="rounded-[26px] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-xl">
-          <p className="text-sm font-semibold text-slate-300">Awaiting verification</p>
+        <div className="rounded-[26px] border border-blue-100 bg-white p-6 backdrop-blur-xl">
+          <p className="text-sm font-semibold text-slate-600">Awaiting verification</p>
           <p className="mt-4 text-4xl font-extrabold tabular-nums">{pendingCount}</p>
           <p className="mt-2 text-xs text-slate-500">Not eligible for activation yet</p>
         </div>
       </section>
 
       {(error || notice || uncertain) && (
-        <div className={`rounded-2xl border p-5 text-sm leading-6 ${error || uncertain ? "border-amber-400/20 bg-amber-400/[0.07] text-amber-100" : "border-emerald-400/20 bg-emerald-400/[0.07] text-emerald-100"}`} role={error || uncertain ? "alert" : "status"}>
+        <div className={`rounded-2xl border p-5 text-sm leading-6 ${error || uncertain ? "border-amber-200 bg-amber-50 text-amber-800" : "border-blue-200 bg-blue-50 text-blue-700"}`} role={error || uncertain ? "alert" : "status"}>
           {error || notice}
           {uncertain && (
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <p>Refresh the page and verify the saved record before doing anything else.</p>
-              <button type="button" onClick={() => window.location.reload()} className="rounded-xl border border-amber-300/30 px-4 py-2 font-semibold transition hover:bg-white/10">
+              <button type="button" onClick={() => window.location.reload()} className="rounded-xl border border-amber-200 px-4 py-2 font-semibold transition hover:bg-blue-50">
                 Refresh and review
               </button>
             </div>
@@ -267,96 +267,96 @@ export default function AgentsManager({ initialAgents }: Props) {
       )}
 
       <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.3fr)]">
-        <section className="rounded-[30px] border border-white/10 bg-white/[0.05] p-6 shadow-2xl shadow-black/10 backdrop-blur-xl sm:p-8">
+        <section className="rounded-[30px] border border-blue-100 bg-white p-6 shadow-lg shadow-blue-950/5 backdrop-blur-xl sm:p-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-xl text-emerald-300">+</div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-200 bg-blue-50 text-xl text-blue-700">+</div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-emerald-300">New entry</p>
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-blue-700">New entry</p>
               <h2 className="mt-1 text-xl font-extrabold">Register an agent</h2>
             </div>
           </div>
-          <p className="mt-5 text-sm leading-7 text-slate-400">New agents start inactive and unverified. Review their details before enabling withdrawals.</p>
+          <p className="mt-5 text-sm leading-7 text-slate-500">New agents start inactive and unverified. Review their details before enabling withdrawals.</p>
 
           <form onSubmit={handleCreate} className="mt-7 space-y-5">
             <div>
-              <label htmlFor="agentName" className="mb-2 block text-sm font-semibold text-slate-200">Agent name</label>
+              <label htmlFor="agentName" className="mb-2 block text-sm font-semibold text-slate-700">Agent name</label>
               <input id="agentName" className={inputClass} value={name} onChange={(event) => setName(event.target.value)} placeholder="Enter full agent name" maxLength={80} required disabled={busy || uncertain} autoComplete="off" />
             </div>
             <div>
-              <label htmlFor="agentPhone" className="mb-2 block text-sm font-semibold text-slate-200">Phone number</label>
+              <label htmlFor="agentPhone" className="mb-2 block text-sm font-semibold text-slate-700">Phone number</label>
               <input id="agentPhone" type="tel" inputMode="tel" className={inputClass} value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="01XXXXXXXXX" maxLength={11} required disabled={busy || uncertain} autoComplete="off" />
             </div>
             <div>
-              <label htmlFor="agentArea" className="mb-2 block text-sm font-semibold text-slate-200">Service area</label>
+              <label htmlFor="agentArea" className="mb-2 block text-sm font-semibold text-slate-700">Service area</label>
               <input id="agentArea" className={inputClass} value={area} onChange={(event) => setArea(event.target.value)} placeholder="e.g. Chattogram" maxLength={100} required disabled={busy || uncertain} autoComplete="off" />
             </div>
-            <button type="submit" disabled={busy || uncertain} className="w-full rounded-2xl bg-gradient-to-r from-emerald-300 to-teal-400 px-6 py-4 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-400/10 transition duration-300 hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="submit" disabled={busy || uncertain} className="w-full rounded-2xl bg-gradient-to-r from-blue-700 to-blue-600 px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-900/10 transition duration-300 hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">
               {creating ? "Creating agent..." : "Create agent  ↗"}
             </button>
           </form>
         </section>
 
-        <section className="overflow-hidden rounded-[30px] border border-white/10 bg-white/[0.045] shadow-2xl shadow-black/10 backdrop-blur-xl">
-          <div className="flex flex-col justify-between gap-4 border-b border-white/10 p-6 sm:flex-row sm:items-center sm:p-8">
+        <section className="overflow-hidden rounded-[30px] border border-blue-100 bg-white shadow-lg shadow-blue-950/5 backdrop-blur-xl">
+          <div className="flex flex-col justify-between gap-4 border-b border-blue-100 p-6 sm:flex-row sm:items-center sm:p-8">
             <div>
               <h2 className="text-xl font-extrabold">Agent directory</h2>
-              <p className="mt-2 text-sm text-slate-400">Review and manage registered agents</p>
+              <p className="mt-2 text-sm text-slate-500">Review and manage registered agents</p>
             </div>
-            <span className="self-start rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-slate-300">{agents.length} shown</span>
+            <span className="self-start rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-bold text-slate-600">{agents.length} shown</span>
           </div>
 
-          <div className="border-b border-white/10 p-5 sm:px-8">
+          <div className="border-b border-blue-100 p-5 sm:px-8">
             <label htmlFor="agentSearch" className="sr-only">Search agents</label>
             <input id="agentSearch" className={inputClass} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by name, area, or number" />
           </div>
 
           {visibleAgents.length === 0 ? (
             <div className="px-6 py-20 text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-3xl text-emerald-300">◇</div>
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-3xl text-blue-700">◇</div>
               <h3 className="mt-6 text-xl font-extrabold">{agents.length === 0 ? "No agents registered" : "No agents match your search"}</h3>
-              <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-400">{agents.length === 0 ? "Use the form to add your first agent. They will appear here." : "Try a different name, phone number, or service area."}</p>
+              <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-500">{agents.length === 0 ? "Use the form to add your first agent. They will appear here." : "Try a different name, phone number, or service area."}</p>
             </div>
           ) : (
-            <div className="max-h-[850px] divide-y divide-white/10 overflow-y-auto">
+            <div className="max-h-[850px] divide-y divide-blue-100 overflow-y-auto">
               {visibleAgents.map((agent) => {
                 const canManage = !busy && !uncertain;
                 return (
-                  <article key={agent.id} className="p-5 transition hover:bg-white/[0.025] sm:p-7">
+                  <article key={agent.id} className="p-5 transition hover:bg-blue-50 sm:p-7">
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                       <div className="flex min-w-0 gap-3">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/10 to-emerald-400/10 text-xl font-extrabold text-emerald-300">{agent.name.charAt(0).toUpperCase() || "A"}</div>
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-blue-100 bg-gradient-to-br from-white to-blue-100 text-xl font-extrabold text-blue-700">{agent.name.charAt(0).toUpperCase() || "A"}</div>
                         <div className="min-w-0">
                           <h3 className="break-words text-lg font-extrabold">{agent.name}</h3>
-                          <p className="mt-1 break-words text-sm text-slate-400">{agent.area} · {agent.phone}</p>
+                          <p className="mt-1 break-words text-sm text-slate-500">{agent.area} · {agent.phone}</p>
                           <p className="mt-1 text-xs text-slate-500">Registered {formatDate(agent.createdAt)}</p>
                         </div>
                       </div>
                       <div className="flex flex-wrap gap-2 sm:justify-end">
-                        <span className={`rounded-full border px-3 py-1 text-xs font-bold ${agent.status === "ACTIVE" ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300" : "border-white/10 bg-white/5 text-slate-300"}`}>{agent.status}</span>
-                        <span className={`rounded-full border px-3 py-1 text-xs font-bold ${agent.verified ? "border-sky-400/20 bg-sky-400/10 text-sky-300" : "border-amber-400/20 bg-amber-400/10 text-amber-300"}`}>{agent.verified ? "VERIFIED" : "UNVERIFIED"}</span>
+                        <span className={`rounded-full border px-3 py-1 text-xs font-bold ${agent.status === "ACTIVE" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-blue-100 bg-white text-slate-600"}`}>{agent.status}</span>
+                        <span className={`rounded-full border px-3 py-1 text-xs font-bold ${agent.verified ? "border-blue-200 bg-blue-50 text-blue-700" : "border-amber-200 bg-amber-50 text-amber-800"}`}>{agent.verified ? "VERIFIED" : "UNVERIFIED"}</span>
                       </div>
                     </div>
                     <div className="mt-5 flex flex-wrap gap-2 sm:pl-[60px]">
                       {!agent.verified && (
-                        <button type="button" disabled={!canManage} onClick={() => { resetMessages(); setPendingAction({ agentId: agent.id, action: "VERIFY" }); }} className="rounded-xl bg-emerald-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-300 disabled:opacity-50">Verify agent</button>
+                        <button type="button" disabled={!canManage} onClick={() => { resetMessages(); setPendingAction({ agentId: agent.id, action: "VERIFY" }); }} className="rounded-xl bg-blue-700 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-blue-800 disabled:opacity-50">Verify agent</button>
                       )}
                       {agent.verified && agent.status === "INACTIVE" && (
                         <>
-                          <button type="button" disabled={!canManage} onClick={() => { resetMessages(); setPendingAction({ agentId: agent.id, action: "ACTIVATE" }); }} className="rounded-xl bg-emerald-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-300 disabled:opacity-50">Activate</button>
-                          <button type="button" disabled={!canManage} onClick={() => { resetMessages(); setPendingAction({ agentId: agent.id, action: "UNVERIFY" }); }} className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-bold text-slate-200 transition hover:bg-white/10 disabled:opacity-50">Remove verification</button>
+                          <button type="button" disabled={!canManage} onClick={() => { resetMessages(); setPendingAction({ agentId: agent.id, action: "ACTIVATE" }); }} className="rounded-xl bg-blue-700 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-blue-800 disabled:opacity-50">Activate</button>
+                          <button type="button" disabled={!canManage} onClick={() => { resetMessages(); setPendingAction({ agentId: agent.id, action: "UNVERIFY" }); }} className="rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-blue-50 disabled:opacity-50">Remove verification</button>
                         </>
                       )}
                       {agent.status === "ACTIVE" && (
-                        <button type="button" disabled={!canManage} onClick={() => { resetMessages(); setPendingAction({ agentId: agent.id, action: "DEACTIVATE" }); }} className="rounded-xl border border-rose-400/25 bg-rose-400/10 px-4 py-2.5 text-xs font-extrabold text-rose-200 transition hover:bg-rose-400/20 disabled:opacity-50">Deactivate</button>
+                        <button type="button" disabled={!canManage} onClick={() => { resetMessages(); setPendingAction({ agentId: agent.id, action: "DEACTIVATE" }); }} className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-extrabold text-rose-700 transition hover:bg-rose-50 disabled:opacity-50">Deactivate</button>
                       )}
                     </div>
                     {pendingAction?.agentId === agent.id && (
-                      <div className="mt-5 rounded-2xl border border-emerald-400/25 bg-[#0b1c28] p-5 sm:ml-[60px]">
-                        <p className="text-sm font-extrabold text-emerald-200">Confirm: {actionText(pendingAction.action)}</p>
-                        <p className="mt-2 text-sm leading-6 text-slate-300">{actionDescription(pendingAction.action, agent)}</p>
+                      <div className="mt-5 rounded-2xl border border-blue-200 bg-white p-5 sm:ml-[60px]">
+                        <p className="text-sm font-extrabold text-blue-700">Confirm: {actionText(pendingAction.action)}</p>
+                        <p className="mt-2 text-sm leading-6 text-slate-600">{actionDescription(pendingAction.action, agent)}</p>
                         <div className="mt-4 flex flex-wrap gap-2">
-                          <button type="button" disabled={acting} onClick={handleAction} className="rounded-xl bg-emerald-400 px-5 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-300 disabled:opacity-50">{acting ? "Saving..." : "Yes, confirm"}</button>
-                          <button type="button" disabled={acting} onClick={() => setPendingAction(null)} className="rounded-xl border border-white/15 px-5 py-2.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 disabled:opacity-50">Cancel</button>
+                          <button type="button" disabled={acting} onClick={handleAction} className="rounded-xl bg-blue-700 px-5 py-2.5 text-xs font-extrabold text-white transition hover:bg-blue-800 disabled:opacity-50">{acting ? "Saving..." : "Yes, confirm"}</button>
+                          <button type="button" disabled={acting} onClick={() => setPendingAction(null)} className="rounded-xl border border-blue-100 px-5 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-blue-50 disabled:opacity-50">Cancel</button>
                         </div>
                       </div>
                     )}
@@ -366,7 +366,7 @@ export default function AgentsManager({ initialAgents }: Props) {
             </div>
           )}
           {agents.length >= 100 && (
-            <p className="border-t border-white/10 p-5 text-xs text-slate-400">Showing the latest 100 agents. Pagination can be added later.</p>
+            <p className="border-t border-blue-100 p-5 text-xs text-slate-500">Showing the latest 100 agents. Pagination can be added later.</p>
           )}
         </section>
       </div>

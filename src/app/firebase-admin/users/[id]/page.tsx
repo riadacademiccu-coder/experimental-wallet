@@ -135,52 +135,52 @@ export default async function FirebaseAdminUserDetailsPage({
   const status = getText(profile.status, "UNKNOWN");
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#07101e] text-white">
-      <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-emerald-400/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 top-96 h-96 w-96 rounded-full bg-cyan-400/10 blur-[120px]" />
+    <main className="relative min-h-screen overflow-hidden bg-[#F8FAFC] text-slate-900">
+      <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-blue-50 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 top-96 h-96 w-96 rounded-full bg-blue-50 blur-[120px]" />
 
       <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-blue-100 pb-6">
           <Link
             href="/firebase-admin"
             className="flex items-center gap-3"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-300 to-teal-500 font-black text-slate-950">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-700 to-blue-600 font-black text-white">
               KB
             </div>
 
             <div>
               <p className="text-lg font-extrabold">Kids Bank Ltd</p>
-              <p className="text-xs text-slate-400">Administration</p>
+              <p className="text-xs text-slate-500">Administration</p>
             </div>
           </Link>
 
           <Link
             href="/firebase-admin/users"
-            className="rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+            className="rounded-xl border border-blue-100 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-blue-50"
           >
             ← All Users
           </Link>
         </header>
 
         <section className="pb-8 pt-12">
-          <span className="inline-flex rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-emerald-300">
+          <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-700">
             User Management
           </span>
 
           <h1 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Account <span className="text-emerald-400">Details</span>
+            Account <span className="text-blue-700">Details</span>
           </h1>
 
-          <p className="mt-4 text-sm leading-7 text-slate-400">
+          <p className="mt-4 text-sm leading-7 text-slate-500">
             Review account information, wallet balances,
             and recent transaction activity.
           </p>
         </section>
 
-        <section className="rounded-[30px] border border-white/10 bg-white/[0.05] p-6 shadow-2xl backdrop-blur-xl sm:p-8">
+        <section className="rounded-[30px] border border-blue-100 bg-white p-6 shadow-lg shadow-blue-950/5 backdrop-blur-xl sm:p-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl border border-emerald-400/20 bg-emerald-400/10 text-3xl font-extrabold text-emerald-300">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl border border-blue-200 bg-blue-50 text-3xl font-extrabold text-blue-700">
               {fullName.trim().charAt(0).toUpperCase() || "U"}
             </div>
 
@@ -189,23 +189,23 @@ export default async function FirebaseAdminUserDetailsPage({
                 {fullName}
               </h2>
 
-              <p className="mt-2 break-all text-sm text-slate-400">
+              <p className="mt-2 break-all text-sm text-slate-500">
                 {email}
               </p>
 
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-300">
+                <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
                   {status}
                 </span>
 
-                <span className="rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1 text-xs font-bold text-violet-300">
+                <span className="rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-bold text-violet-700">
                   {role}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2">
+          <div className="mt-8 grid gap-4 border-t border-blue-100 pt-6 sm:grid-cols-2">
             <div>
               <p className="text-xs uppercase tracking-wider text-slate-500">
                 Joined
@@ -219,7 +219,7 @@ export default async function FirebaseAdminUserDetailsPage({
               <p className="text-xs uppercase tracking-wider text-slate-500">
                 Firebase User ID
               </p>
-              <p className="mt-2 break-all font-mono text-xs text-slate-300">
+              <p className="mt-2 break-all font-mono text-xs text-slate-600">
                 {id}
               </p>
             </div>
@@ -230,15 +230,15 @@ export default async function FirebaseAdminUserDetailsPage({
           <h2 className="mb-5 text-xl font-bold">Wallet Overview</h2>
 
           {!validAccount && (
-            <div className="mb-5 rounded-2xl border border-amber-400/20 bg-amber-400/10 p-5 text-sm text-amber-200">
+            <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
               This user&apos;s wallet record is missing or does not
               match their Firebase profile.
             </div>
           )}
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-[26px] border border-emerald-400/20 bg-gradient-to-br from-emerald-500/20 to-teal-500/5 p-6">
-              <p className="text-sm text-emerald-200">
+            <div className="rounded-[26px] border border-blue-200 bg-gradient-to-br from-blue-100 to-blue-100 p-6">
+              <p className="text-sm text-blue-700">
                 Available Balance
               </p>
               <p className="mt-4 break-words text-3xl font-extrabold tabular-nums">
@@ -248,8 +248,8 @@ export default async function FirebaseAdminUserDetailsPage({
               </p>
             </div>
 
-            <div className="rounded-[26px] border border-white/10 bg-white/[0.05] p-6">
-              <p className="text-sm text-slate-400">Held Balance</p>
+            <div className="rounded-[26px] border border-blue-100 bg-white p-6">
+              <p className="text-sm text-slate-500">Held Balance</p>
               <p className="mt-4 break-words text-3xl font-extrabold tabular-nums">
                 {validAccount
                   ? formatMoney(account?.held_balance_poisha)
@@ -257,8 +257,8 @@ export default async function FirebaseAdminUserDetailsPage({
               </p>
             </div>
 
-            <div className="rounded-[26px] border border-white/10 bg-white/[0.05] p-6">
-              <p className="text-sm text-slate-400">
+            <div className="rounded-[26px] border border-blue-100 bg-white p-6">
+              <p className="text-sm text-slate-500">
                 Recent Transactions
               </p>
               <p className="mt-4 text-3xl font-extrabold">
@@ -271,12 +271,12 @@ export default async function FirebaseAdminUserDetailsPage({
           </div>
         </section>
 
-        <section className="mt-8 overflow-hidden rounded-[30px] border border-white/10 bg-white/[0.04] backdrop-blur-xl">
-          <div className="border-b border-white/10 p-6 sm:p-8">
+        <section className="mt-8 overflow-hidden rounded-[30px] border border-blue-100 bg-white backdrop-blur-xl">
+          <div className="border-b border-blue-100 p-6 sm:p-8">
             <h2 className="text-xl font-bold">
               Recent Transaction Activity
             </h2>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-slate-500">
               Latest wallet records for this account
             </p>
           </div>
@@ -286,12 +286,12 @@ export default async function FirebaseAdminUserDetailsPage({
               <p className="text-lg font-bold">
                 No transactions found
               </p>
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-2 text-sm text-slate-500">
                 This account has no recorded wallet activity yet.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-white/10">
+            <div className="divide-y divide-blue-100">
               {transactions.map((item) => {
                 const sign = getTransactionSign(item.type);
 
@@ -305,7 +305,7 @@ export default async function FirebaseAdminUserDetailsPage({
                         {item.type.replaceAll("_", " ")}
                       </p>
 
-                      <p className="mt-2 break-words text-sm text-slate-400">
+                      <p className="mt-2 break-words text-sm text-slate-500">
                         {item.description}
                       </p>
 
@@ -322,17 +322,17 @@ export default async function FirebaseAdminUserDetailsPage({
                       <p
                         className={`text-xl font-extrabold tabular-nums ${
                           sign === "+"
-                            ? "text-emerald-300"
+                            ? "text-blue-700"
                             : sign === "-"
-                              ? "text-rose-300"
-                              : "text-white"
+                              ? "text-rose-700"
+                              : "text-slate-900"
                         }`}
                       >
                         {sign}
                         {formatMoney(item.amount)}
                       </p>
 
-                      <p className="mt-2 text-xs font-semibold text-slate-400">
+                      <p className="mt-2 text-xs font-semibold text-slate-500">
                         {item.status}
                       </p>
                     </div>

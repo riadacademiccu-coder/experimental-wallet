@@ -87,32 +87,32 @@ export default async function AdminEmailVerificationPage() {
   const reviewCount = users.filter((user) => user.authState !== "READY").length;
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#07101e] text-white">
-      <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-emerald-400/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 top-96 h-96 w-96 rounded-full bg-cyan-400/10 blur-[120px]" />
+    <main className="relative min-h-screen overflow-hidden bg-[#F8FAFC] text-slate-900">
+      <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-blue-50 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 top-96 h-96 w-96 rounded-full bg-blue-50 blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-blue-100 pb-6">
           <Link href="/firebase-admin" className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-300 to-teal-500 font-black text-slate-950">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-700 to-blue-600 font-black text-white">
               KB
             </div>
             <div>
               <p className="text-lg font-extrabold">Kids Bank Ltd</p>
-              <p className="text-xs text-slate-400">Administrator Workspace</p>
+              <p className="text-xs text-slate-500">Administrator Workspace</p>
             </div>
           </Link>
 
           <nav className="flex flex-wrap items-center gap-3">
             <Link
               href="/firebase-admin/users"
-              className="rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+              className="rounded-xl border border-blue-100 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-blue-50"
             >
               All Users
             </Link>
             <Link
               href="/firebase-admin"
-              className="rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+              className="rounded-xl border border-blue-100 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-blue-50"
             >
               ← Admin Dashboard
             </Link>
@@ -120,29 +120,29 @@ export default async function AdminEmailVerificationPage() {
         </header>
 
         <section className="pb-8 pt-12">
-          <span className="inline-flex rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-emerald-300">
+          <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-700">
             Identity and Access
           </span>
           <h1 className="mt-7 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Email <span className="text-emerald-400">Verification</span>
+            Email <span className="text-blue-700">Verification</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-500">
             Review Firebase email verification status and securely handle administrator
             overrides when email ownership has been independently established.
           </p>
         </section>
 
         <section className="mb-8 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-[26px] border border-emerald-400/15 bg-emerald-400/[0.06] p-6">
-            <p className="text-sm text-emerald-200">Verified</p>
-            <p className="mt-3 text-4xl font-extrabold text-emerald-300">{verifiedCount}</p>
+          <div className="rounded-[26px] border border-blue-200 bg-blue-50 p-6">
+            <p className="text-sm text-emerald-700">Verified</p>
+            <p className="mt-3 text-4xl font-extrabold text-blue-700">{verifiedCount}</p>
           </div>
-          <div className="rounded-[26px] border border-amber-400/15 bg-amber-400/[0.06] p-6">
-            <p className="text-sm text-amber-200">Awaiting verification</p>
-            <p className="mt-3 text-4xl font-extrabold text-amber-300">{awaitingCount}</p>
+          <div className="rounded-[26px] border border-amber-200 bg-amber-50 p-6">
+            <p className="text-sm text-amber-800">Awaiting verification</p>
+            <p className="mt-3 text-4xl font-extrabold text-amber-800">{awaitingCount}</p>
           </div>
-          <div className="rounded-[26px] border border-white/10 bg-white/[0.05] p-6">
-            <p className="text-sm text-slate-300">Needs review</p>
+          <div className="rounded-[26px] border border-blue-100 bg-white p-6">
+            <p className="text-sm text-slate-600">Needs review</p>
             <p className="mt-3 text-4xl font-extrabold">{reviewCount}</p>
           </div>
         </section>

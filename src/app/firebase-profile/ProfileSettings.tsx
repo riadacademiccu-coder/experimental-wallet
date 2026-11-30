@@ -85,18 +85,18 @@ export default function ProfileSettings({ initialFullName, email }: Props) {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={saveName} className="rounded-[30px] border border-white/10 bg-white/[0.055] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-9">
+      <form onSubmit={saveName} className="rounded-[30px] border border-blue-100 bg-white p-6 shadow-lg shadow-blue-950/5 backdrop-blur-xl sm:p-9">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-emerald-300">Personal details</p>
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-700">Personal details</p>
             <h2 className="mt-3 text-2xl font-extrabold">Profile information</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-400">Update the name displayed on your account.</p>
+            <p className="mt-2 text-sm leading-7 text-slate-500">Update the name displayed on your account.</p>
           </div>
-          <span className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.07] px-3 py-2 text-xs font-bold text-emerald-200">Firebase secured</span>
+          <span className="rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700">Firebase secured</span>
         </div>
 
         <div className="mt-8">
-          <label htmlFor="profileFullName" className="mb-3 block text-sm font-semibold text-slate-200">Full name</label>
+          <label htmlFor="profileFullName" className="mb-3 block text-sm font-semibold text-slate-700">Full name</label>
           <input
             id="profileFullName"
             name="fullName"
@@ -112,52 +112,52 @@ export default function ProfileSettings({ initialFullName, email }: Props) {
               setNameMessage("");
               setNameError("");
             }}
-            className="w-full rounded-2xl border border-white/10 bg-slate-950/50 px-5 py-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-emerald-400/60 focus:ring-4 focus:ring-emerald-400/10 disabled:opacity-60"
+            className="w-full rounded-2xl border border-blue-100 bg-white px-5 py-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-blue-300 focus:ring-4 focus:ring-blue-200 disabled:opacity-60"
             placeholder="Enter your full name"
           />
           <p className="mt-2 text-xs text-slate-500">2–80 characters. This won&apos;t change your login email.</p>
         </div>
 
         <div className="mt-7">
-          <label htmlFor="profileEmail" className="mb-3 block text-sm font-semibold text-slate-200">Verified email address</label>
-          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/30 px-5 py-4">
-            <input id="profileEmail" type="email" value={email} readOnly className="min-w-0 flex-1 bg-transparent text-sm text-slate-300 outline-none" />
-            <span className="shrink-0 text-xs font-bold text-emerald-300">✓ Verified</span>
+          <label htmlFor="profileEmail" className="mb-3 block text-sm font-semibold text-slate-700">Verified email address</label>
+          <div className="flex items-center gap-3 rounded-2xl border border-blue-100 bg-white px-5 py-4">
+            <input id="profileEmail" type="email" value={email} readOnly className="min-w-0 flex-1 bg-transparent text-sm text-slate-600 outline-none" />
+            <span className="shrink-0 text-xs font-bold text-emerald-700">✓ Verified</span>
           </div>
           <p className="mt-2 text-xs text-slate-500">Email changes are disabled to protect wallet identity and transaction records.</p>
         </div>
 
-        {nameError && <p role="alert" className="mt-6 rounded-2xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">{nameError}</p>}
-        {nameMessage && <p role="status" className="mt-6 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">{nameMessage}</p>}
+        {nameError && <p role="alert" className="mt-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{nameError}</p>}
+        {nameMessage && <p role="status" className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700">{nameMessage}</p>}
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <button
             type="submit"
             disabled={saving || !hasChanges || !nameIsValid}
-            className="rounded-2xl bg-gradient-to-r from-emerald-300 to-teal-400 px-7 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/10 transition hover:from-emerald-200 hover:to-teal-300 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-2xl bg-gradient-to-r from-blue-700 to-blue-600 px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-900/10 transition hover:from-blue-700 hover:to-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? "Saving..." : "Save changes"}
           </button>
-          {hasChanges && <button type="button" disabled={saving} onClick={() => { setFullName(savedName); setNameError(""); }} className="rounded-2xl border border-white/10 px-5 py-3.5 text-sm font-bold text-slate-300 hover:bg-white/[0.07]">Cancel</button>}
+          {hasChanges && <button type="button" disabled={saving} onClick={() => { setFullName(savedName); setNameError(""); }} className="rounded-2xl border border-blue-100 px-5 py-3.5 text-sm font-bold text-slate-600 hover:bg-blue-50">Cancel</button>}
         </div>
       </form>
 
-      <section className="rounded-[30px] border border-white/10 bg-white/[0.055] p-6 backdrop-blur-xl sm:p-9">
-        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-emerald-300">Account security</p>
+      <section className="rounded-[30px] border border-blue-100 bg-white p-6 backdrop-blur-xl sm:p-9">
+        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-700">Account security</p>
         <h2 className="mt-3 text-2xl font-extrabold">Password &amp; login</h2>
-        <p className="mt-3 text-sm leading-7 text-slate-400">Need a new password? We&apos;ll send a secure password-reset link to your verified email address.</p>
+        <p className="mt-3 text-sm leading-7 text-slate-500">Need a new password? We&apos;ll send a secure password-reset link to your verified email address.</p>
         <button
           type="button"
           disabled={sendingReset}
           onClick={sendResetEmail}
-          className="mt-6 inline-flex rounded-2xl border border-emerald-300/25 bg-emerald-400/[0.08] px-6 py-3.5 text-sm font-bold text-emerald-200 transition hover:bg-emerald-400/[0.14] disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-6 inline-flex rounded-2xl border border-blue-200 bg-blue-50 px-6 py-3.5 text-sm font-bold text-blue-700 transition hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {sendingReset ? "Sending email..." : "Email me a password reset link"}
         </button>
-        {resetError && <p role="alert" className="mt-4 rounded-2xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">{resetError}</p>}
-        {resetMessage && <p role="status" className="mt-4 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">{resetMessage}</p>}
-        <div className="mt-7 border-t border-white/10 pt-6">
-          <Link href="/firebase-logout" className="inline-flex rounded-2xl border border-white/10 px-6 py-3.5 text-sm font-bold text-slate-300 transition hover:bg-white/[0.07]">Sign out of this device →</Link>
+        {resetError && <p role="alert" className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{resetError}</p>}
+        {resetMessage && <p role="status" className="mt-4 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700">{resetMessage}</p>}
+        <div className="mt-7 border-t border-blue-100 pt-6">
+          <Link href="/firebase-logout" className="inline-flex rounded-2xl border border-blue-100 px-6 py-3.5 text-sm font-bold text-slate-600 transition hover:bg-blue-50">Sign out of this device →</Link>
         </div>
       </section>
     </div>

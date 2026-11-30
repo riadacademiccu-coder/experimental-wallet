@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   --background: #F8FAFC;
-  --foreground: #172554;
+  --foreground: #0F172A;
 }
 
 @theme inline {
@@ -31,6 +31,17 @@ a {
 }
 
 ::selection {
-  background: #BAE6FD;
-  color: #0C4A6E;
+  background: #DBEAFE;
+  color: #1E3A8A;
+}
+
+/* Consistent, keyboard-visible focus across the light interface. */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

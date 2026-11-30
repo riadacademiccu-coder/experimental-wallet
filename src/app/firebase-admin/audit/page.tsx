@@ -102,44 +102,44 @@ export default async function FirebaseAdminAuditPage() {
   });
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#07111f] text-white">
-      <div className="pointer-events-none absolute -left-44 top-0 h-[520px] w-[520px] rounded-full bg-emerald-400/[0.09] blur-[130px]" />
-      <div className="pointer-events-none absolute -right-36 top-80 h-[480px] w-[480px] rounded-full bg-cyan-400/[0.06] blur-[130px]" />
+    <main className="relative min-h-screen overflow-hidden bg-[#F8FAFC] text-slate-900">
+      <div className="pointer-events-none absolute -left-44 top-0 h-[520px] w-[520px] rounded-full bg-blue-50 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-36 top-80 h-[480px] w-[480px] rounded-full bg-blue-50 blur-[130px]" />
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
-        <header className="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-6">
+        <header className="flex flex-wrap items-center justify-between gap-5 border-b border-blue-100 pb-6">
           <Link href="/firebase-admin" className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-300 to-teal-400 font-black text-slate-950 shadow-lg shadow-emerald-400/10">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-700 to-blue-600 font-black text-white shadow-lg shadow-blue-900/10">
               KB
             </div>
             <div>
               <p className="text-lg font-extrabold tracking-tight">Kids Bank Ltd</p>
-              <p className="text-xs text-slate-400">Administrator Workspace</p>
+              <p className="text-xs text-slate-500">Administrator Workspace</p>
             </div>
           </Link>
           <nav aria-label="Administrator navigation" className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-            <Link href="/firebase-admin" className="rounded-xl px-4 py-2.5 text-slate-300 transition hover:bg-white/10 hover:text-white">Dashboard</Link>
-            <Link href="/firebase-admin/withdrawals" className="rounded-xl px-4 py-2.5 text-slate-300 transition hover:bg-white/10 hover:text-white">Withdrawals</Link>
-            <span aria-current="page" className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-2.5 text-emerald-300">Audit logs</span>
-            <Link href="/firebase-logout" className="rounded-xl border border-white/10 px-4 py-2.5 text-slate-300 transition hover:bg-white/10 hover:text-white">Logout</Link>
+            <Link href="/firebase-admin" className="rounded-xl px-4 py-2.5 text-slate-600 transition hover:bg-blue-50 hover:text-slate-900">Dashboard</Link>
+            <Link href="/firebase-admin/withdrawals" className="rounded-xl px-4 py-2.5 text-slate-600 transition hover:bg-blue-50 hover:text-slate-900">Withdrawals</Link>
+            <span aria-current="page" className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-blue-700">Audit logs</span>
+            <Link href="/firebase-logout" className="rounded-xl border border-blue-100 px-4 py-2.5 text-slate-600 transition hover:bg-blue-50 hover:text-slate-900">Logout</Link>
           </nav>
         </header>
 
         <section className="pb-9 pt-12 sm:pt-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
             Security / Activity review
           </div>
           <div className="mt-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-                Audit <span className="bg-gradient-to-r from-emerald-300 to-teal-400 bg-clip-text text-transparent">History</span>
+                Audit <span className="bg-gradient-to-r from-blue-700 to-blue-700 bg-clip-text text-transparent">History</span>
               </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
                 Review administrative balance changes, account decisions, agent management,
                 test deposits, and withdrawal approvals in one place.
               </p>
             </div>
-            <Link href="/firebase-admin" className="inline-flex w-fit items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10">
+            <Link href="/firebase-admin" className="inline-flex w-fit items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-blue-50">
               ← Back to dashboard
             </Link>
           </div>
