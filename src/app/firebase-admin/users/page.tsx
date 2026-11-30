@@ -1,6 +1,8 @@
 import { ensureAccountNumber } from "@/lib/firebase/account-number";
 
 import Link from "next/link";
+import BulkQrControls from "./BulkQrControls";
+import BulkStatementControls from "./BulkStatementControls";
 import { redirect } from "next/navigation";
 import { Timestamp } from "firebase-admin/firestore";
 
@@ -239,6 +241,9 @@ export default async function FirebaseAdminUsersPage({searchParams}:{searchParam
             </p>
           </div>
         </section>
+
+        <BulkQrControls />
+        <BulkStatementControls />
 
         {/* Users */}
         <section className="mt-8 overflow-hidden rounded-[30px] border border-blue-100 bg-white shadow-lg shadow-blue-950/5 backdrop-blur-xl">
