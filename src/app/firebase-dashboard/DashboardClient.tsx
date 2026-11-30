@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { canUseService, type Permissions, type ServiceKey } from "@/lib/firebase/access-policy";
 import { useState, type ReactNode } from "react";
 
 export type IconName =
@@ -79,7 +80,13 @@ export function Icon({
 
 type NavigationItem = "home" | "accounts" | "transfer" | "payments" | "more";
 
-export function DashboardNavigation({ active }: { active: NavigationItem }) {
+type Access = { status: "ACTIVE" | "FROZEN"; permissions: Permissions; role: "USER" };
+function allowedHref(href: string | undefined, access?: Access): boolean {
+  if (!href) return false;
+  const keys: Record<string, ServiceKey> = { "/firebase-transfer": "transfer", "/firebase-deposit": "deposit", "/firebase-withdraw": "withdraw" };
+  return !access || !keys[href] || canUseService(access, keys[href]);
+}
+export function DashboardNavigation({ active, access }: { active: NavigationItem; access?: Access }) {
   const items: {
     id: NavigationItem;
     label: string;
@@ -106,6 +113,7 @@ export function DashboardNavigation({ active }: { active: NavigationItem }) {
       <div className="mx-auto flex max-w-xl items-center justify-between gap-1 lg:mx-0 lg:w-full lg:flex-col lg:items-stretch lg:gap-2">
         {items.map((item) => {
           const selected = item.id === active;
+          if (!allowedHref(item.href, access)) return <span key={item.id} aria-disabled="true" title="Restricted by administrator" className="flex min-w-0 flex-1 cursor-not-allowed flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] text-slate-400 lg:flex-row lg:gap-3 lg:px-3 lg:py-3 lg:text-sm"><Icon name={item.icon} className="h-5 w-5"/><span>{item.label}</span></span>;
           return (
             <Link
               key={item.id}
@@ -125,7 +133,7 @@ export function DashboardNavigation({ active }: { active: NavigationItem }) {
           { label: "Withdraw", href: "/firebase-withdraw", icon: "withdraw" },
           { label: "Transactions", href: "/firebase-transactions", icon: "statement" },
           { label: "Profile", href: "/firebase-profile", icon: "user" },
-        ].map((item) => (
+        ].map((item) => !allowedHref(item.href, access) ? <span key={item.href} aria-disabled="true" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-400"><Icon name={item.icon as IconName} className="h-5 w-5"/>{item.label} · Restricted</span> : (
           <Link key={item.href} href={item.href} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-white hover:text-blue-700">
             <Icon name={item.icon as IconName} className="h-5 w-5" />{item.label}
           </Link>
@@ -178,16 +186,19 @@ type DashboardClientProps = {
   fullName: string;
   availableBalance: string;
   currency: string;
+  status: "ACTIVE" | "FROZEN";
+  permissions: Permissions;
 };
 
 export default function DashboardClient({
   fullName,
   availableBalance,
-  currency,
+  currency, status, permissions,
 }: DashboardClientProps) {
   const [balanceVisible, setBalanceVisible] = useState(true);
   const firstName = fullName.trim().split(/\s+/)[0] || "there";
   const initials = getInitials(fullName);
+  const access: Access = { status, permissions, role: "USER" };
 
   return (
     <main className="min-h-screen bg-[#F8FAFC] text-slate-900 lg:pl-60">
@@ -233,6 +244,8 @@ export default function DashboardClient({
           </p>
         </section>
 
+        {status === "FROZEN" && <div role="status" className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><p className="font-bold">Your account is temporarily frozen.</p><p className="mt-1">Balance and transaction history remain available. Financial actions and profile edits are restricted.</p></div>}
+        {status === "ACTIVE" && ["transfer", "receive", "deposit", "withdraw", "edit_profile"].some(k => !permissions[k as ServiceKey]) && <p className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">Some services have been restricted by your administrator. { !permissions.receive && "Incoming transfers are disabled." }</p>}
         <section id="account-balance" aria-label="Account balance" className="mt-7 scroll-mt-6">
           <div className="relative isolate overflow-hidden rounded-[26px] border border-blue-100 bg-gradient-to-br from-[#DCEAFF] via-[#EAF2FF] to-[#EFF6FF] p-6 shadow-[0_14px_40px_rgba(14,165,233,0.08)] sm:rounded-[28px] sm:p-8">
             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full border border-blue-200" />
@@ -266,9 +279,9 @@ export default function DashboardClient({
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-800">Kids Bank Ltd</p>
                   <p className="mt-1 text-xs font-medium text-slate-500">Member wallet · {currency}</p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-bold text-emerald-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-                  Active
+                <span className={`inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-bold ${status === "FROZEN" ? "text-amber-800" : "text-emerald-700"}`}>
+                  <span className={`h-1.5 w-1.5 rounded-full ${status === "FROZEN" ? "bg-amber-500" : "bg-emerald-600"}`} />
+                  {status === "FROZEN" ? "Frozen" : "Active"}
                 </span>
               </div>
             </div>
@@ -284,9 +297,9 @@ export default function DashboardClient({
               <p className="text-sm font-bold text-slate-900">A simpler way to move money</p>
               <p className="mt-0.5 text-xs text-slate-500">Send funds to another Kids Bank member.</p>
             </div>
-            <Link href="/firebase-transfer" className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-blue-700 transition hover:text-blue-700">
+            {allowedHref("/firebase-transfer", access) ? <Link href="/firebase-transfer" className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-blue-700 transition hover:text-blue-700">
               Transfer <Icon name="arrowRight" className="h-4 w-4" />
-            </Link>
+            </Link> : <span className="text-xs font-bold text-slate-400">Restricted</span>}
           </div>
         </section>
 
@@ -300,6 +313,7 @@ export default function DashboardClient({
 
           <div className="mt-4 grid grid-cols-4 gap-2.5 sm:gap-4">
             {quickActions.map((action) => {
+              const allowed = allowedHref(action.href, access);
               const content = (
                 <>
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 text-blue-700 transition group-hover:bg-blue-200">
@@ -308,11 +322,11 @@ export default function DashboardClient({
                   <span className="mt-2 text-center text-[11px] font-bold leading-tight text-slate-900 sm:text-sm">
                     {action.label}
                   </span>
-                  {!action.href && <span className="mt-1 text-center text-[9px] font-semibold text-slate-400 sm:text-[10px]">Not available</span>}
+                  {!allowed && <span className="mt-1 text-center text-[9px] font-semibold text-slate-400 sm:text-[10px]">{action.href ? "Restricted" : "Not available"}</span>}
                 </>
               );
 
-              return action.href ? (
+              return allowed && action.href ? (
                 <Link
                   key={action.label}
                   href={action.href}
@@ -325,8 +339,8 @@ export default function DashboardClient({
                   key={action.label}
                   type="button"
                   disabled
-                  title="Bill payments are not available yet"
-                  aria-label="Pay bills not available yet"
+                  title={action.href ? "Restricted by administrator" : "Not available yet"}
+                  aria-label={`${action.label} unavailable`}
                   className="group flex min-h-[104px] cursor-not-allowed flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-1.5 py-4 sm:min-h-[116px]"
                 >
                   {content}
@@ -391,7 +405,7 @@ export default function DashboardClient({
         </footer>
       </div>
 
-      <DashboardNavigation active="home" />
+      <DashboardNavigation active="home" access={access} />
     </main>
   );
 }

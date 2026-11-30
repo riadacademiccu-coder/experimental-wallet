@@ -128,6 +128,7 @@ export default function StatusManager({ initialUsers }: Props) {
           body: JSON.stringify({
             targetUid: selectedUser.id,
             status: newStatus,
+            expectedStatus: selectedUser.status,
             reason: cleanReason,
           }),
         }
@@ -138,6 +139,7 @@ export default function StatusManager({ initialUsers }: Props) {
         error?: string;
         changed?: boolean;
         newStatus?: string;
+        revocationWarning?: boolean;
       } = await response.json();
 
       if (!response.ok || result.success !== true) {
@@ -159,7 +161,7 @@ export default function StatusManager({ initialUsers }: Props) {
       setSuccess(
         result.changed === false
           ? "This account already has the selected status."
-          : `${selectedUser.fullName}'s account status is now ${updatedStatus}.`
+          : `${selectedUser.fullName}'s account status is now ${updatedStatus}.${result.revocationWarning ? " Wallet access is blocked; Firebase token revocation could not be confirmed." : ""}`
       );
 
       setNewStatus("");
@@ -333,10 +335,10 @@ export default function StatusManager({ initialUsers }: Props) {
               ACTIVE — Restore wallet access
             </option>
             <option value="FROZEN">
-              FROZEN — Temporarily block wallet access
+              FROZEN — Read-only; block financial actions
             </option>
             <option value="SUSPENDED">
-              SUSPENDED — Block wallet access
+              SUSPENDED — Block sign-in and old sessions
             </option>
           </select>
         </div>

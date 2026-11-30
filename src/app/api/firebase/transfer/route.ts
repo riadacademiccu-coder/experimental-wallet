@@ -1,3 +1,4 @@
+import { canUseService, sessionIsCurrent, restrictedMessage } from "@/lib/firebase/access-policy";
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 
@@ -31,6 +32,8 @@ export async function POST(request: NextRequest) {
   const user = await getCurrentWalletUser();
   if (!user) return reject("Please sign in to an active, verified account.", 401);
   if (user.role !== "USER") return reject("Only regular wallet users can make transfers.", 403);
+
+  if (!canUseService(user, "transfer")) return reject(restrictedMessage(), 403);
 
   if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
     return reject("JSON request required.", 415);
@@ -132,7 +135,9 @@ export async function POST(request: NextRequest) {
         !senderProfileDoc.exists ||
         senderProfile?.user_id !== user.uid ||
         senderProfile?.role !== "USER" ||
-        senderProfile?.status !== "ACTIVE"
+        senderProfile?.status !== "ACTIVE" ||
+        !canUseService(senderProfile, "transfer") ||
+        !sessionIsCurrent(senderProfile, user.authTime)
       ) {
         throw new Error("Sender account is not eligible.");
       }
@@ -163,7 +168,8 @@ export async function POST(request: NextRequest) {
         !recipientProfileDoc.exists ||
         recipientProfile?.user_id !== recipientUid ||
         recipientProfile?.role !== "USER" ||
-        recipientProfile?.status !== "ACTIVE"
+        recipientProfile?.status !== "ACTIVE" ||
+        !canUseService(recipientProfile, "receive")
       ) {
         throw new Error("Recipient is not eligible.");
       }

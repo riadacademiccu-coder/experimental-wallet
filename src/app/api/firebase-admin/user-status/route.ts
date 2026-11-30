@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 
-import { getAdminDb } from "@/lib/firebase/admin";
+import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
 import { getCurrentWalletUser } from "@/lib/firebase/session";
 
 export const runtime = "nodejs";
@@ -79,7 +79,8 @@ export async function POST(request: NextRequest) {
     return errorResponse("Invalid request data.", 400);
   }
 
-  const { targetUid, status, reason } = body;
+  const { targetUid, status, reason, expectedStatus } = body;
+  if (expectedStatus !== undefined && !ALLOWED_STATUSES.includes(expectedStatus as AccountStatus)) return errorResponse("Invalid previous status.", 400);
 
   if (
     typeof targetUid !== "string" ||
@@ -159,6 +160,9 @@ export async function POST(request: NextRequest) {
 
       const previousStatus = targetProfile.status;
 
+      if (expectedStatus !== undefined && expectedStatus !== previousStatus) {
+        return { changed: false, previousStatus, conflict: true };
+      }
       // Avoid writing duplicate status changes.
       if (previousStatus === status) {
         return {
@@ -169,6 +173,14 @@ export async function POST(request: NextRequest) {
 
       transaction.update(targetRef, {
         status,
+        // A durable cutoff prevents old cookies becoming valid again after restoration,
+        // even if Firebase Auth revocation fails. Set on restore of legacy suspensions too.
+        ...((status === "SUSPENDED" || previousStatus === "SUSPENDED") ? {
+          session_not_before: Math.max(
+            typeof targetProfile.session_not_before === "number" ? targetProfile.session_not_before : 0,
+            Math.floor(Date.now() / 1000) + 1
+          ),
+        } : {}),
         updated_at: FieldValue.serverTimestamp(),
       });
 
@@ -188,9 +200,22 @@ export async function POST(request: NextRequest) {
       };
     });
 
+    if (result.conflict) return errorResponse("Account changed since you opened this page. Refresh and retry.", 409);
+    let revocationWarning = false;
+    // Firestore status and cutoff enforce denial independently of this external call.
+    if (status === "SUSPENDED") {
+      try {
+        const latest = (await targetRef.get()).data();
+        if (latest?.status === "SUSPENDED") await getAdminAuth().revokeRefreshTokens(targetUid);
+      } catch (error) {
+        revocationWarning = true;
+        console.error("Firebase refresh-token revocation failed:", error);
+      }
+    }
     return NextResponse.json(
       {
         success: true,
+        revocationWarning,
         changed: result.changed,
         previousStatus: result.previousStatus,
         newStatus: status,

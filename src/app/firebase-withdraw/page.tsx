@@ -1,3 +1,5 @@
+import { canUseService } from "@/lib/firebase/access-policy";
+import RestrictedService from "@/app/components/RestrictedService";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -25,6 +27,8 @@ export default async function FirebaseWithdrawPage() {
   if (!user) {
     redirect("/firebase-login");
   }
+
+  if (!canUseService(user, "withdraw")) return <RestrictedService name="Withdrawal" />;
 
   const db = getAdminDb();
   const accountSnapshot = await db.collection("accounts").doc(user.uid).get();

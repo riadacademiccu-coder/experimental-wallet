@@ -1,3 +1,4 @@
+import { canUseService, sessionIsCurrent, restrictedMessage } from "@/lib/firebase/access-policy";
 
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
@@ -50,6 +51,8 @@ export async function POST(request: NextRequest) {
       403
     );
   }
+
+  if (!canUseService(user, "withdraw")) return errorResponse(restrictedMessage(), 403);
 
   const contentType =
     request.headers.get("content-type")?.toLowerCase() ?? "";
@@ -158,7 +161,9 @@ export async function POST(request: NextRequest) {
         !profileSnapshot.exists ||
         profile?.user_id !== user.uid ||
         profile?.role !== "USER" ||
-        profile?.status !== "ACTIVE"
+        profile?.status !== "ACTIVE" ||
+        !canUseService(profile, "withdraw") ||
+        !sessionIsCurrent(profile, user.authTime)
       ) {
         throw new Error("Account is not eligible.");
       }

@@ -1,3 +1,4 @@
+import { canUseService, sessionIsCurrent, restrictedMessage } from "@/lib/firebase/access-policy";
 
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
@@ -42,6 +43,8 @@ export async function POST(request: NextRequest) {
       401
     );
   }
+
+  if (!canUseService(user, "deposit")) return errorResponse(restrictedMessage(), 403);
 
   const contentType =
     request.headers.get("content-type")?.toLowerCase() ?? "";
@@ -151,6 +154,8 @@ export async function POST(request: NextRequest) {
         !profileSnapshot.exists ||
         profile?.user_id !== user.uid ||
         profile?.status !== "ACTIVE" ||
+        !canUseService(profile, "deposit") ||
+        !sessionIsCurrent(profile, user.authTime) ||
         (profile?.role !== "USER" &&
           profile?.role !== "ADMIN")
       ) {

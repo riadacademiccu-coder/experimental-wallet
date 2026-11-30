@@ -45,11 +45,13 @@ function categoryForAction(action: string): AuditCategory {
   return "OTHER";
 }
 
-export default async function FirebaseAdminAuditPage() {
+export default async function FirebaseAdminAuditPage({ searchParams }: { searchParams: Promise<{ customer?: string | string[] }> }) {
   const admin = await getCurrentWalletUser();
   if (!admin) redirect("/firebase-login");
   if (admin.role !== "ADMIN") redirect("/firebase-dashboard");
 
+  const { customer } = await searchParams;
+  const initialSearch = typeof customer === "string" && SAFE_ID.test(customer) ? customer : "";
   const db = getAdminDb();
   // This is a server-only, read-only query. Firestore browser rules stay deny-all.
   // Ordering by one field requires only Firestore's automatic single-field index.
@@ -94,8 +96,8 @@ export default async function FirebaseAdminAuditPage() {
       amountPoisha: safeMoney(data.amount_poisha),
       reference: safeText(data.reference, 110),
       withdrawalRequestId: safeText(data.withdrawal_request_id, 128),
-      previousStatus: safeText(data.previous_status, 50),
-      newStatus: safeText(data.new_status, 50),
+      previousStatus: safeText(data.previous_status, 180),
+      newStatus: safeText(data.new_status, 180),
       reason: safeText(data.reason ?? data.review_reason, 220),
       createdAt: safeTimestamp(data.created_at),
     };
@@ -145,7 +147,7 @@ export default async function FirebaseAdminAuditPage() {
           </div>
         </section>
 
-        <AuditLogViewer records={records} limit={MAX_LOGS} />
+        <AuditLogViewer records={records} limit={MAX_LOGS} initialSearch={initialSearch} />
 
         <footer className="mt-12 text-center text-xs text-slate-600">
           Read-only audit viewer · Simulated wallet activity · © {new Date().getFullYear()} Kids Bank Ltd

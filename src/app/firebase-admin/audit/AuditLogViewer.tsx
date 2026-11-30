@@ -83,9 +83,9 @@ function SmallDetail({ label, value }: { label: string; value: string }) {
   );
 }
 
-export default function AuditLogViewer({ records, limit }: { records: AuditRecord[]; limit: number }) {
+export default function AuditLogViewer({ records, limit, initialSearch = "" }: { records: AuditRecord[]; limit: number; initialSearch?: string }) {
   const [filter, setFilter] = useState<Filter>("ALL");
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const totals = useMemo(() => ({

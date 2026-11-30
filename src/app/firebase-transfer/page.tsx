@@ -1,3 +1,5 @@
+import { canUseService } from "@/lib/firebase/access-policy";
+import RestrictedService from "@/app/components/RestrictedService";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -23,6 +25,8 @@ export default async function FirebaseTransferPage() {
   const user = await getCurrentWalletUser();
   if (!user) redirect("/firebase-login");
   if (user.role !== "USER") redirect("/firebase-admin");
+
+  if (!canUseService(user, "transfer")) return <RestrictedService name="Transfer" />;
 
   const accountDoc = await getAdminDb().collection("accounts").doc(user.uid).get();
   const account = accountDoc.data();

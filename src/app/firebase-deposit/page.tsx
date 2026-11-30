@@ -1,3 +1,5 @@
+import { canUseService } from "@/lib/firebase/access-policy";
+import RestrictedService from "@/app/components/RestrictedService";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentWalletUser } from "@/lib/firebase/session";
@@ -12,6 +14,8 @@ export default async function FirebaseDepositPage() {
   if (!user) {
     redirect("/firebase-login");
   }
+
+  if (!canUseService(user, "deposit")) return <RestrictedService name="Deposit" />;
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#F8FAFC] text-slate-900">

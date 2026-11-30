@@ -1,3 +1,4 @@
+import { DEFAULT_PERMISSIONS } from "@/lib/firebase/access-policy";
 
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
@@ -96,6 +97,7 @@ export async function POST(request: NextRequest) {
           full_name: fullName,
           role: "USER",
           status: "ACTIVE",
+          permissions: { ...DEFAULT_PERMISSIONS },
           created_at: FieldValue.serverTimestamp(),
         });
       }

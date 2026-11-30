@@ -169,7 +169,7 @@ export default async function FirebaseServicesPage() {
         </div>
       </div>
 
-      <DashboardNavigation active="more" />
+      <DashboardNavigation active="more" access={{ status: user.status, permissions: user.permissions, role: "USER" }} />
     </main>
   );
 }
