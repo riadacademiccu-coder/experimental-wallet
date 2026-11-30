@@ -1,5 +1,6 @@
 "use client";
 
+import BannerHost from "@/app/components/BannerHost";
 import Link from "next/link";
 import { canUseService, type Permissions, type ServiceKey } from "@/lib/firebase/access-policy";
 import { useState, type ReactNode } from "react";
@@ -234,6 +235,7 @@ export default function DashboardClient({
             </Link>
           </div>
         </header>
+        <BannerHost scope="entry" />
         {announcement && <Link href="/firebase-notifications" className="mt-5 block rounded-2xl border border-blue-200 bg-[#EAF2FF] p-4"><p className="text-xs font-bold uppercase tracking-wide text-blue-700">Announcement</p><p className="mt-1 break-words font-bold text-slate-900">{announcement.title}</p><p className="mt-1 line-clamp-2 break-words text-sm text-slate-600">{announcement.message}</p><p className="mt-2 text-xs font-bold text-blue-700">Read in notifications →</p></Link>}
 
 
@@ -294,6 +296,7 @@ export default function DashboardClient({
           </div>
         </section>
 
+        <BannerHost scope="inline" />
         <section aria-label="Wallet offer" className="mt-4">
           <div className="flex items-center gap-3 rounded-2xl border border-blue-100 bg-white px-4 py-3.5 shadow-[0_4px_18px_rgba(15,23,42,0.025)] sm:px-5">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
