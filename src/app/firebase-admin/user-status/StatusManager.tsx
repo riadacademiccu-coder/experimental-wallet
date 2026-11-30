@@ -20,13 +20,13 @@ type Props = {
 function statusStyle(status: string) {
   switch (status) {
     case "ACTIVE":
-      return "border-emerald-400/25 bg-emerald-400/10 text-emerald-300";
+      return "border-emerald-200 bg-emerald-50 text-emerald-700";
     case "FROZEN":
-      return "border-sky-400/25 bg-sky-400/10 text-sky-300";
+      return "border-blue-200 bg-blue-50 text-blue-700";
     case "SUSPENDED":
-      return "border-rose-400/25 bg-rose-400/10 text-rose-300";
+      return "border-rose-200 bg-rose-50 text-rose-700";
     default:
-      return "border-amber-400/25 bg-amber-400/10 text-amber-300";
+      return "border-amber-200 bg-amber-50 text-amber-800";
   }
 }
 
@@ -180,8 +180,8 @@ export default function StatusManager({ initialUsers }: Props) {
 
   if (users.length === 0) {
     return (
-      <div className="rounded-[28px] border border-white/10 bg-white/[0.05] p-10 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-400/10 text-3xl">
+      <div className="rounded-[28px] border border-blue-100 bg-white p-10 text-center">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-3xl">
           ♧
         </div>
 
@@ -189,7 +189,7 @@ export default function StatusManager({ initialUsers }: Props) {
           No regular users yet
         </h2>
 
-        <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-400">
+        <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-500">
           This page manages regular USER accounts.
           Administrator accounts are excluded.
           Register another Firebase account to test these controls.
@@ -200,8 +200,8 @@ export default function StatusManager({ initialUsers }: Props) {
 
   return (
     <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-      <section className="rounded-[28px] border border-white/10 bg-white/[0.05] p-6 backdrop-blur-xl sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">
+      <section className="rounded-[28px] border border-blue-100 bg-white p-6 backdrop-blur-xl sm:p-8">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
           Select account
         </p>
 
@@ -209,7 +209,7 @@ export default function StatusManager({ initialUsers }: Props) {
           Registered users
         </h2>
 
-        <p className="mt-2 text-sm leading-6 text-slate-400">
+        <p className="mt-2 text-sm leading-6 text-slate-500">
           Choose the account you want to manage.
         </p>
 
@@ -222,21 +222,21 @@ export default function StatusManager({ initialUsers }: Props) {
               onClick={() => changeUser(user.id)}
               className={`w-full rounded-2xl border p-4 text-left transition-all duration-200 disabled:opacity-60 ${
                 selectedId === user.id
-                  ? "border-emerald-400/50 bg-emerald-400/10 shadow-lg shadow-emerald-500/5"
-                  : "border-white/10 bg-slate-950/30 hover:border-white/20 hover:bg-white/[0.07]"
+                  ? "border-blue-200 bg-blue-50 shadow-lg shadow-blue-900/10"
+                  : "border-blue-100 bg-white hover:border-blue-100 hover:bg-blue-50"
               }`}
             >
               <div className="flex items-start gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/10 text-lg font-black text-emerald-300">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-lg font-black text-blue-700">
                   {user.fullName.charAt(0).toUpperCase() || "U"}
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="break-words font-bold text-white">
+                  <p className="break-words font-bold text-slate-900">
                     {user.fullName}
                   </p>
 
-                  <p className="mt-1 break-all text-xs text-slate-400">
+                  <p className="mt-1 break-all text-xs text-slate-500">
                     {user.email}
                   </p>
 
@@ -250,7 +250,7 @@ export default function StatusManager({ initialUsers }: Props) {
                 </div>
 
                 {selectedId === user.id && (
-                  <span className="text-lg text-emerald-300">
+                  <span className="text-lg text-blue-700">
                     ✓
                   </span>
                 )}
@@ -262,9 +262,9 @@ export default function StatusManager({ initialUsers }: Props) {
 
       <form
         onSubmit={handleSubmit}
-        className="rounded-[28px] border border-white/10 bg-white/[0.05] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-8"
+        className="rounded-[28px] border border-blue-100 bg-white p-6 shadow-lg shadow-blue-950/5 backdrop-blur-xl sm:p-8"
       >
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
           Administrator controls
         </p>
 
@@ -272,13 +272,13 @@ export default function StatusManager({ initialUsers }: Props) {
           Account status
         </h2>
 
-        <p className="mt-3 text-sm leading-7 text-slate-400">
+        <p className="mt-3 text-sm leading-7 text-slate-500">
           Change account access with an administrator reason
           recorded for every actual status change.
         </p>
 
         {selectedUser && (
-          <div className="mt-7 rounded-2xl border border-white/10 bg-slate-950/50 p-5">
+          <div className="mt-7 rounded-2xl border border-blue-100 bg-white p-5">
             <p className="text-xs uppercase tracking-widest text-slate-500">
               Selected account
             </p>
@@ -287,12 +287,12 @@ export default function StatusManager({ initialUsers }: Props) {
               {selectedUser.fullName}
             </h3>
 
-            <p className="mt-1 break-all text-sm text-slate-400">
+            <p className="mt-1 break-all text-sm text-slate-500">
               {selectedUser.email}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-slate-500">
                 Current status
               </span>
 
@@ -310,7 +310,7 @@ export default function StatusManager({ initialUsers }: Props) {
         <div className="mt-7">
           <label
             htmlFor="newStatus"
-            className="mb-3 block text-sm font-semibold text-slate-200"
+            className="mb-3 block text-sm font-semibold text-slate-700"
           >
             New account status
           </label>
@@ -326,7 +326,7 @@ export default function StatusManager({ initialUsers }: Props) {
               );
               resetMessages();
             }}
-            className="w-full rounded-2xl border border-white/10 bg-[#101b2b] px-4 py-4 text-sm font-semibold text-white outline-none focus:border-emerald-400/60 disabled:opacity-60"
+            className="w-full rounded-2xl border border-blue-100 bg-white px-4 py-4 text-sm font-semibold text-slate-900 outline-none focus:border-blue-300 disabled:opacity-60"
           >
             <option value="">Choose a status</option>
             <option value="ACTIVE">
@@ -344,7 +344,7 @@ export default function StatusManager({ initialUsers }: Props) {
         <div className="mt-7">
           <label
             htmlFor="statusReason"
-            className="mb-3 block text-sm font-semibold text-slate-200"
+            className="mb-3 block text-sm font-semibold text-slate-700"
           >
             Administrator reason
           </label>
@@ -361,7 +361,7 @@ export default function StatusManager({ initialUsers }: Props) {
             rows={4}
             required
             placeholder="Explain why this account status is being changed..."
-            className="w-full resize-none rounded-2xl border border-white/10 bg-slate-950/50 p-5 text-sm leading-7 text-white outline-none placeholder:text-slate-600 focus:border-emerald-400/60 disabled:opacity-60"
+            className="w-full resize-none rounded-2xl border border-blue-100 bg-white p-5 text-sm leading-7 text-slate-900 outline-none placeholder:text-slate-600 focus:border-blue-300 disabled:opacity-60"
           />
 
           <p className="mt-2 text-right text-xs text-slate-500">
@@ -369,7 +369,7 @@ export default function StatusManager({ initialUsers }: Props) {
           </p>
         </div>
 
-        <label className="mt-7 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-slate-950/40 p-5">
+        <label className="mt-7 flex cursor-pointer items-start gap-3 rounded-2xl border border-blue-100 bg-white p-5">
           <input
             type="checkbox"
             checked={confirmed}
@@ -377,10 +377,10 @@ export default function StatusManager({ initialUsers }: Props) {
             onChange={(event) =>
               setConfirmed(event.target.checked)
             }
-            className="mt-1 h-4 w-4 accent-emerald-400"
+            className="mt-1 h-4 w-4 accent-blue-700"
           />
 
-          <span className="text-sm leading-6 text-slate-300">
+          <span className="text-sm leading-6 text-slate-600">
             I have checked the selected account, new status,
             and reason.
           </span>
@@ -389,7 +389,7 @@ export default function StatusManager({ initialUsers }: Props) {
         {error && (
           <div
             role="alert"
-            className="mt-6 rounded-2xl border border-rose-400/20 bg-rose-400/10 p-4 text-sm leading-6 text-rose-200"
+            className="mt-6 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm leading-6 text-rose-700"
           >
             {error}
           </div>
@@ -398,7 +398,7 @@ export default function StatusManager({ initialUsers }: Props) {
         {success && (
           <div
             role="status"
-            className="mt-6 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4 text-sm leading-6 text-emerald-200"
+            className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm leading-6 text-blue-700"
           >
             ✓ {success}
           </div>
@@ -412,7 +412,7 @@ export default function StatusManager({ initialUsers }: Props) {
             !newStatus ||
             newStatus === selectedUser?.status
           }
-          className="mt-7 w-full rounded-2xl bg-gradient-to-r from-emerald-300 to-teal-400 px-6 py-4 font-extrabold text-slate-950 shadow-lg shadow-emerald-500/10 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-7 w-full rounded-2xl bg-gradient-to-r from-blue-700 to-blue-600 px-6 py-4 font-extrabold text-white shadow-lg shadow-blue-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? "Updating account..." : "Confirm Status Change →"}
         </button>

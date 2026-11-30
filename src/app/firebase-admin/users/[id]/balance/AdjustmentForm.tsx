@@ -126,8 +126,8 @@ export default function AdjustmentForm({
 
   if (status === "success") {
     return (
-      <div className="rounded-[30px] border border-emerald-400/20 bg-emerald-400/[0.07] p-7 sm:p-9">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-400 text-3xl font-bold text-slate-950">
+      <div className="rounded-[30px] border border-blue-200 bg-blue-50 p-7 sm:p-9">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-700 text-3xl font-bold text-white">
           ✓
         </div>
 
@@ -135,23 +135,23 @@ export default function AdjustmentForm({
           Adjustment completed
         </h2>
 
-        <p className="mt-3 leading-7 text-slate-300">
+        <p className="mt-3 leading-7 text-slate-600">
           The {type.toLowerCase()} was processed successfully for{" "}
-          <strong className="text-white">{targetName}</strong>.
+          <strong className="text-slate-900">{targetName}</strong>.
         </p>
 
-        <div className="mt-7 rounded-2xl border border-white/10 bg-slate-950/50 p-5">
-          <p className="text-xs uppercase tracking-wider text-slate-400">
+        <div className="mt-7 rounded-2xl border border-blue-100 bg-white p-5">
+          <p className="text-xs uppercase tracking-wider text-slate-500">
             Transaction reference
           </p>
-          <p className="mt-2 break-all font-mono text-sm text-emerald-300">
+          <p className="mt-2 break-all font-mono text-sm text-blue-700">
             {reference}
           </p>
         </div>
 
         <Link
           href={`/firebase-admin/users/${targetUid}`}
-          className="mt-8 inline-flex rounded-2xl bg-emerald-400 px-6 py-3.5 font-bold text-slate-950 transition hover:bg-emerald-300"
+          className="mt-8 inline-flex rounded-2xl bg-blue-700 px-6 py-3.5 font-bold text-white transition hover:bg-blue-800"
         >
           View updated wallet →
         </Link>
@@ -162,10 +162,10 @@ export default function AdjustmentForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[30px] border border-white/10 bg-white/[0.05] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-9"
+      className="rounded-[30px] border border-blue-100 bg-white p-6 shadow-lg shadow-blue-950/5 backdrop-blur-xl sm:p-9"
     >
       <div className="mb-8">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
           Wallet controls
         </p>
 
@@ -173,14 +173,14 @@ export default function AdjustmentForm({
           Balance Adjustment
         </h2>
 
-        <p className="mt-3 text-sm leading-7 text-slate-400">
+        <p className="mt-3 text-sm leading-7 text-slate-500">
           Choose an operation, enter the amount, and record
           the reason for this adjustment.
         </p>
       </div>
 
       <div>
-        <p className="mb-3 text-sm font-semibold text-slate-200">
+        <p className="mb-3 text-sm font-semibold text-slate-700">
           Adjustment type
         </p>
 
@@ -192,8 +192,8 @@ export default function AdjustmentForm({
             onClick={() => setType("CREDIT")}
             className={`rounded-2xl border p-5 text-left transition duration-300 disabled:cursor-not-allowed ${
               type === "CREDIT"
-                ? "border-emerald-400/60 bg-emerald-400/15 text-emerald-300"
-                : "border-white/10 bg-slate-950/40 text-slate-300 hover:bg-white/10"
+                ? "border-blue-200 bg-blue-50 text-blue-700"
+                : "border-blue-100 bg-white text-slate-600 hover:bg-blue-50"
             }`}
           >
             <span className="block text-2xl">↙</span>
@@ -212,8 +212,8 @@ export default function AdjustmentForm({
             onClick={() => setType("DEBIT")}
             className={`rounded-2xl border p-5 text-left transition duration-300 disabled:cursor-not-allowed ${
               type === "DEBIT"
-                ? "border-rose-400/60 bg-rose-400/15 text-rose-300"
-                : "border-white/10 bg-slate-950/40 text-slate-300 hover:bg-white/10"
+                ? "border-rose-200 bg-rose-50 text-rose-700"
+                : "border-blue-100 bg-white text-slate-600 hover:bg-blue-50"
             }`}
           >
             <span className="block text-2xl">↗</span>
@@ -230,13 +230,13 @@ export default function AdjustmentForm({
       <div className="mt-7">
         <label
           htmlFor="adjustmentAmount"
-          className="mb-3 block text-sm font-semibold text-slate-200"
+          className="mb-3 block text-sm font-semibold text-slate-700"
         >
           Amount (BDT)
         </label>
 
-        <div className="flex items-center rounded-2xl border border-white/10 bg-slate-950/50 focus-within:border-emerald-400/60">
-          <span className="px-5 text-2xl font-bold text-emerald-300">
+        <div className="flex items-center rounded-2xl border border-blue-100 bg-white focus-within:border-blue-300">
+          <span className="px-5 text-2xl font-bold text-blue-700">
             ৳
           </span>
 
@@ -251,7 +251,7 @@ export default function AdjustmentForm({
             disabled={locked}
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
-            className="min-w-0 w-full bg-transparent py-4 pr-5 text-xl font-bold text-white outline-none placeholder:text-slate-600 disabled:opacity-60"
+            className="min-w-0 w-full bg-transparent py-4 pr-5 text-xl font-bold text-slate-900 outline-none placeholder:text-slate-600 disabled:opacity-60"
           />
         </div>
 
@@ -263,7 +263,7 @@ export default function AdjustmentForm({
       <div className="mt-7">
         <label
           htmlFor="adjustmentReason"
-          className="mb-3 block text-sm font-semibold text-slate-200"
+          className="mb-3 block text-sm font-semibold text-slate-700"
         >
           Adjustment reason
         </label>
@@ -277,7 +277,7 @@ export default function AdjustmentForm({
           value={reason}
           onChange={(event) => setReason(event.target.value)}
           placeholder="Explain why this balance adjustment is needed..."
-          className="w-full resize-none rounded-2xl border border-white/10 bg-slate-950/50 p-5 text-sm leading-7 text-white outline-none transition placeholder:text-slate-600 focus:border-emerald-400/60 disabled:opacity-60"
+          className="w-full resize-none rounded-2xl border border-blue-100 bg-white p-5 text-sm leading-7 text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-blue-300 disabled:opacity-60"
         />
 
         <p className="mt-2 text-right text-xs text-slate-500">
@@ -285,16 +285,16 @@ export default function AdjustmentForm({
         </p>
       </div>
 
-      <label className="mt-7 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+      <label className="mt-7 flex cursor-pointer items-start gap-3 rounded-2xl border border-blue-100 bg-white p-5">
         <input
           type="checkbox"
           checked={confirmed}
           disabled={locked}
           onChange={(event) => setConfirmed(event.target.checked)}
-          className="mt-1 h-4 w-4 accent-emerald-400"
+          className="mt-1 h-4 w-4 accent-blue-700"
         />
 
-        <span className="text-sm leading-6 text-slate-300">
+        <span className="text-sm leading-6 text-slate-600">
           I have checked the selected user, amount, and
           adjustment type.
         </span>
@@ -303,7 +303,7 @@ export default function AdjustmentForm({
       {error && (
         <div
           role="alert"
-          className="mt-6 rounded-2xl border border-amber-400/20 bg-amber-400/10 p-5 text-sm leading-7 text-amber-200"
+          className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-800"
         >
           {error}
         </div>
@@ -314,7 +314,7 @@ export default function AdjustmentForm({
         disabled={locked || !confirmed}
         className={`mt-7 flex w-full items-center justify-center rounded-2xl px-6 py-4 text-sm font-extrabold transition duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${
           type === "CREDIT"
-            ? "bg-gradient-to-r from-emerald-300 to-teal-400 text-slate-950 hover:brightness-110"
+            ? "bg-gradient-to-r from-blue-300 to-blue-400 text-slate-950 hover:brightness-110"
             : "bg-gradient-to-r from-rose-400 to-orange-300 text-slate-950 hover:brightness-110"
         }`}
       >
@@ -333,7 +333,7 @@ export default function AdjustmentForm({
       {status === "uncertain" && (
         <Link
           href={`/firebase-admin/users/${targetUid}`}
-          className="mt-5 block text-center text-sm font-semibold text-emerald-300 underline"
+          className="mt-5 block text-center text-sm font-semibold text-blue-700 underline"
         >
           Open transaction history
         </Link>

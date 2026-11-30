@@ -40,13 +40,13 @@ function formatDate(value: unknown) {
 function getStatusStyle(status: string) {
   switch (status) {
     case "ACTIVE":
-      return "border-emerald-400/20 bg-emerald-400/10 text-emerald-300";
+      return "border-blue-200 bg-blue-50 text-blue-700";
     case "SUSPENDED":
-      return "border-rose-400/20 bg-rose-400/10 text-rose-300";
+      return "border-rose-200 bg-rose-50 text-rose-700";
     case "FROZEN":
-      return "border-cyan-400/20 bg-cyan-400/10 text-cyan-300";
+      return "border-blue-200 bg-blue-50 text-blue-700";
     default:
-      return "border-amber-400/20 bg-amber-400/10 text-amber-300";
+      return "border-amber-200 bg-amber-50 text-amber-800";
   }
 }
 
@@ -122,19 +122,19 @@ export default async function FirebaseAdminUsersPage() {
   ).length;
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#07101e] text-white">
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-emerald-400/10 blur-[120px]" />
+    <main className="relative min-h-screen overflow-hidden bg-[#F8FAFC] text-slate-900">
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-50 blur-[120px]" />
 
-      <div className="pointer-events-none absolute -right-40 top-96 h-96 w-96 rounded-full bg-cyan-400/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 top-96 h-96 w-96 rounded-full bg-blue-50 blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         {/* Header */}
-        <header className="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-6">
+        <header className="flex flex-wrap items-center justify-between gap-5 border-b border-blue-100 pb-6">
           <Link
             href="/firebase-admin"
             className="flex items-center gap-3"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-300 to-teal-500 font-black text-slate-950">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-700 to-blue-600 font-black text-white">
               KB
             </div>
 
@@ -143,7 +143,7 @@ export default async function FirebaseAdminUsersPage() {
                 Kids Bank Ltd
               </h1>
 
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 Administration
               </p>
             </div>
@@ -152,7 +152,7 @@ export default async function FirebaseAdminUsersPage() {
           <nav className="flex flex-wrap items-center gap-3">
             <Link
               href="/firebase-admin"
-              className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-blue-50 hover:text-slate-900"
             >
               Dashboard
             </Link>
@@ -160,14 +160,14 @@ export default async function FirebaseAdminUsersPage() {
             <Link
               href="/firebase-admin/users"
               aria-current="page"
-              className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-2.5 text-sm font-semibold text-emerald-300"
+              className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-700"
             >
               Users
             </Link>
 
             <Link
               href="/firebase-logout"
-              className="rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:border-white/20 hover:text-white"
+              className="rounded-xl border border-blue-100 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-blue-100 hover:text-slate-900"
             >
               Logout
             </Link>
@@ -176,18 +176,18 @@ export default async function FirebaseAdminUsersPage() {
 
         {/* Title */}
         <section className="pb-8 pt-12 sm:pt-16">
-          <span className="inline-flex rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">
+          <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
             Administration
           </span>
 
           <h2 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">
             User{" "}
-            <span className="text-emerald-400">
+            <span className="text-blue-700">
               Management
             </span>
           </h2>
 
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
             View registered members, wallet balances,
             account details, and user activity.
           </p>
@@ -195,8 +195,8 @@ export default async function FirebaseAdminUsersPage() {
 
         {/* Summary */}
         <section className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-[26px] border border-white/10 bg-white/[0.05] p-6 backdrop-blur-xl">
-            <p className="text-sm text-slate-400">
+          <div className="rounded-[26px] border border-blue-100 bg-white p-6 backdrop-blur-xl">
+            <p className="text-sm text-slate-500">
               Users displayed
             </p>
             <p className="mt-4 text-4xl font-extrabold">
@@ -207,20 +207,20 @@ export default async function FirebaseAdminUsersPage() {
             </p>
           </div>
 
-          <div className="rounded-[26px] border border-emerald-400/15 bg-emerald-400/[0.06] p-6 backdrop-blur-xl">
-            <p className="text-sm text-emerald-200">
+          <div className="rounded-[26px] border border-blue-200 bg-blue-50 p-6 backdrop-blur-xl">
+            <p className="text-sm text-blue-700">
               Active accounts
             </p>
-            <p className="mt-4 text-4xl font-extrabold text-emerald-300">
+            <p className="mt-4 text-4xl font-extrabold text-blue-700">
               {activeUsers}
             </p>
-            <p className="mt-3 text-xs text-emerald-200/60">
+            <p className="mt-3 text-xs text-blue-700">
               Among displayed users
             </p>
           </div>
 
-          <div className="rounded-[26px] border border-white/10 bg-white/[0.05] p-6 backdrop-blur-xl">
-            <p className="text-sm text-slate-400">
+          <div className="rounded-[26px] border border-blue-100 bg-white p-6 backdrop-blur-xl">
+            <p className="text-sm text-slate-500">
               Administrators
             </p>
             <p className="mt-4 text-4xl font-extrabold">
@@ -233,19 +233,19 @@ export default async function FirebaseAdminUsersPage() {
         </section>
 
         {/* Users */}
-        <section className="mt-8 overflow-hidden rounded-[30px] border border-white/10 bg-white/[0.04] shadow-2xl shadow-black/10 backdrop-blur-xl">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 p-6 sm:p-8">
+        <section className="mt-8 overflow-hidden rounded-[30px] border border-blue-100 bg-white shadow-lg shadow-blue-950/5 backdrop-blur-xl">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-blue-100 p-6 sm:p-8">
             <div>
               <h3 className="text-xl font-bold">
                 Registered Users
               </h3>
 
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-2 text-sm text-slate-500">
                 Firebase accounts and wallet information
               </p>
             </div>
 
-            <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300">
+            <span className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold text-slate-600">
               {users.length} records
             </span>
           </div>
@@ -256,21 +256,21 @@ export default async function FirebaseAdminUsersPage() {
                 No registered users
               </p>
 
-              <p className="mt-3 text-sm text-slate-400">
+              <p className="mt-3 text-sm text-slate-500">
                 New accounts will appear here.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-white/10">
+            <div className="divide-y divide-blue-100">
               {users.map((user) => (
                 <article
                   key={user.id}
-                  className="p-5 transition duration-300 hover:bg-white/[0.035] sm:p-7"
+                  className="p-5 transition duration-300 hover:bg-blue-50 sm:p-7"
                 >
                   <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
                     {/* User information */}
                     <div className="flex min-w-0 items-start gap-4">
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-xl font-extrabold text-emerald-300">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-blue-200 bg-blue-50 text-xl font-extrabold text-blue-700">
                         {user.fullName
                           .trim()
                           .charAt(0)
@@ -282,7 +282,7 @@ export default async function FirebaseAdminUsersPage() {
                           {user.fullName}
                         </h4>
 
-                        <p className="mt-1 break-all text-sm text-slate-400">
+                        <p className="mt-1 break-all text-sm text-slate-500">
                           {user.email}
                         </p>
 
@@ -302,8 +302,8 @@ export default async function FirebaseAdminUsersPage() {
                           <span
                             className={`rounded-full border px-3 py-1 text-xs font-bold ${
                               user.role === "ADMIN"
-                                ? "border-violet-400/20 bg-violet-400/10 text-violet-300"
-                                : "border-white/10 bg-white/5 text-slate-300"
+                                ? "border-violet-200 bg-violet-50 text-violet-700"
+                                : "border-blue-100 bg-white text-slate-600"
                             }`}
                           >
                             {user.role}
@@ -314,29 +314,29 @@ export default async function FirebaseAdminUsersPage() {
 
                     {/* Balances and action */}
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                      <div className="min-w-36 rounded-2xl border border-white/10 bg-slate-950/40 p-4">
-                        <p className="text-xs text-slate-400">
+                      <div className="min-w-36 rounded-2xl border border-blue-100 bg-white p-4">
+                        <p className="text-xs text-slate-500">
                           Available Balance
                         </p>
 
-                        <p className="mt-2 break-words text-lg font-extrabold tabular-nums text-emerald-300">
+                        <p className="mt-2 break-words text-lg font-extrabold tabular-nums text-blue-700">
                           {user.balance}
                         </p>
                       </div>
 
-                      <div className="min-w-36 rounded-2xl border border-white/10 bg-slate-950/40 p-4">
-                        <p className="text-xs text-slate-400">
+                      <div className="min-w-36 rounded-2xl border border-blue-100 bg-white p-4">
+                        <p className="text-xs text-slate-500">
                           Held Balance
                         </p>
 
-                        <p className="mt-2 break-words text-lg font-extrabold tabular-nums text-white">
+                        <p className="mt-2 break-words text-lg font-extrabold tabular-nums text-slate-900">
                           {user.heldBalance}
                         </p>
                       </div>
 
                       <Link
                         href={`/firebase-admin/users/${user.id}`}
-                        className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-300 to-teal-400 px-5 py-4 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/10 transition duration-300 hover:-translate-y-0.5 hover:brightness-110"
+                        className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 to-blue-600 px-5 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-900/10 transition duration-300 hover:-translate-y-0.5 hover:brightness-110"
                       >
                         View Details
                         <span aria-hidden="true">↗</span>
@@ -352,7 +352,7 @@ export default async function FirebaseAdminUsersPage() {
         <div className="mt-8">
           <Link
             href="/firebase-admin"
-            className="inline-flex rounded-2xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-emerald-400/30 hover:text-emerald-300"
+            className="inline-flex rounded-2xl border border-blue-100 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:text-blue-700"
           >
             ← Back to Admin Dashboard
           </Link>

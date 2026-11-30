@@ -110,50 +110,50 @@ export default function TransferForm({ availableBalancePoisha, senderEmail }: Pr
 
   if (status === "success") {
     return (
-      <section aria-live="polite" className="rounded-[30px] border border-emerald-400/25 bg-white/[0.055] p-7 shadow-2xl backdrop-blur-xl sm:p-9">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-400/15 text-3xl text-emerald-300">✓</div>
+      <section aria-live="polite" className="rounded-[30px] border border-blue-200 bg-white p-7 shadow-lg shadow-blue-950/5 backdrop-blur-xl sm:p-9">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-3xl text-emerald-700">✓</div>
         <h2 className="mt-7 text-3xl font-extrabold">Transfer completed</h2>
-        <p className="mt-3 text-sm leading-7 text-slate-400">The wallet transfer has been recorded for both accounts.</p>
-        <div className="mt-7 rounded-2xl border border-white/10 bg-slate-950/40 p-5">
-          <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">Amount sent</p>
-          <p className="mt-2 text-3xl font-black text-emerald-300">{formatMoney(amountPoisha ?? 0)}</p>
-          <p className="mt-4 break-all text-sm text-slate-300">To: {recipientEmail.trim().toLowerCase()}</p>
+        <p className="mt-3 text-sm leading-7 text-slate-500">The wallet transfer has been recorded for both accounts.</p>
+        <div className="mt-7 rounded-2xl border border-blue-100 bg-white p-5">
+          <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">Amount sent</p>
+          <p className="mt-2 text-3xl font-black text-blue-700">{formatMoney(amountPoisha ?? 0)}</p>
+          <p className="mt-4 break-all text-sm text-slate-600">To: {recipientEmail.trim().toLowerCase()}</p>
           <p className="mt-3 break-all text-xs text-slate-500">Reference: {reference}</p>
         </div>
-        <Link href="/firebase-transactions" className="mt-7 inline-flex rounded-2xl bg-emerald-400 px-6 py-3.5 text-sm font-extrabold text-slate-950 transition hover:bg-emerald-300">View transaction history →</Link>
+        <Link href="/firebase-transactions" className="mt-7 inline-flex rounded-2xl bg-blue-700 px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-blue-800">View transaction history →</Link>
       </section>
     );
   }
 
   if (status === "uncertain") {
     return (
-      <section aria-live="assertive" className="rounded-[30px] border border-amber-300/20 bg-white/[0.055] p-7 shadow-2xl backdrop-blur-xl sm:p-9">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-400/10 text-3xl text-amber-300">!</div>
+      <section aria-live="assertive" className="rounded-[30px] border border-amber-200 bg-white p-7 shadow-lg shadow-blue-950/5 backdrop-blur-xl sm:p-9">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 text-3xl text-amber-800">!</div>
         <h2 className="mt-7 text-2xl font-extrabold">Transfer not confirmed</h2>
-        <p className="mt-3 text-sm leading-7 text-amber-100/80">{error}</p>
-        <p className="mt-4 text-sm leading-7 text-slate-400">Do not immediately send the same amount again. Check your transaction history first, especially if the connection was interrupted.</p>
+        <p className="mt-3 text-sm leading-7 text-amber-800">{error}</p>
+        <p className="mt-4 text-sm leading-7 text-slate-500">Do not immediately send the same amount again. Check your transaction history first, especially if the connection was interrupted.</p>
         <p className="mt-4 break-all text-xs text-slate-500">Attempt reference: {reference}</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/firebase-transactions" className="rounded-2xl bg-emerald-400 px-5 py-3 text-sm font-extrabold text-slate-950 hover:bg-emerald-300">View history</Link>
-          <Link href="/firebase-dashboard" className="rounded-2xl border border-white/10 px-5 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10">Dashboard</Link>
+          <Link href="/firebase-transactions" className="rounded-2xl bg-blue-700 px-5 py-3 text-sm font-extrabold text-white hover:bg-blue-800">View history</Link>
+          <Link href="/firebase-dashboard" className="rounded-2xl border border-blue-100 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">Dashboard</Link>
         </div>
       </section>
     );
   }
 
   return (
-    <form onSubmit={submit} className="rounded-[30px] border border-white/10 bg-white/[0.055] p-6 shadow-2xl shadow-slate-950/30 backdrop-blur-xl sm:p-9">
+    <form onSubmit={submit} className="rounded-[30px] border border-blue-100 bg-white p-6 shadow-lg shadow-blue-950/5 backdrop-blur-xl sm:p-9">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">Internal transfer</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">Internal transfer</p>
           <h2 className="mt-3 text-2xl font-extrabold">Transfer details</h2>
-          <p className="mt-2 text-sm leading-7 text-slate-400">Enter the recipient&apos;s Firebase login email address and amount.</p>
+          <p className="mt-2 text-sm leading-7 text-slate-500">Enter the recipient&apos;s Firebase login email address and amount.</p>
         </div>
-        <span className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-bold text-slate-300">BDT</span>
+        <span className="rounded-xl border border-blue-100 bg-white px-3 py-2 text-xs font-bold text-slate-600">BDT</span>
       </div>
 
       <div className="mt-8">
-        <label htmlFor="recipientEmail" className="mb-3 block text-sm font-semibold text-slate-200">Recipient email</label>
+        <label htmlFor="recipientEmail" className="mb-3 block text-sm font-semibold text-slate-700">Recipient email</label>
         <input
           id="recipientEmail"
           type="email"
@@ -164,15 +164,15 @@ export default function TransferForm({ availableBalancePoisha, senderEmail }: Pr
           value={recipientEmail}
           disabled={status !== "editing"}
           onChange={(event) => { setRecipientEmail(event.target.value); setConfirmed(false); setError(""); }}
-          className="w-full rounded-2xl border border-white/10 bg-slate-950/50 px-5 py-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-emerald-400/60 focus:ring-4 focus:ring-emerald-400/10 disabled:opacity-60"
+          className="w-full rounded-2xl border border-blue-100 bg-white px-5 py-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-blue-300 focus:ring-4 focus:ring-blue-200 disabled:opacity-60"
         />
         <p className="mt-2 text-xs text-slate-500">The recipient must have an active and verified Kids Bank Ltd account.</p>
       </div>
 
       <div className="mt-7">
-        <label htmlFor="transferAmount" className="mb-3 block text-sm font-semibold text-slate-200">Amount (BDT)</label>
-        <div className="flex items-center rounded-2xl border border-white/10 bg-slate-950/50 focus-within:border-emerald-400/60 focus-within:ring-4 focus-within:ring-emerald-400/10">
-          <span className="pl-5 text-2xl font-black text-emerald-300">৳</span>
+        <label htmlFor="transferAmount" className="mb-3 block text-sm font-semibold text-slate-700">Amount (BDT)</label>
+        <div className="flex items-center rounded-2xl border border-blue-100 bg-white focus-within:border-blue-300 focus-within:ring-4 focus-within:ring-blue-200">
+          <span className="pl-5 text-2xl font-black text-blue-700">৳</span>
           <input
             id="transferAmount"
             type="text"
@@ -183,44 +183,44 @@ export default function TransferForm({ availableBalancePoisha, senderEmail }: Pr
             value={amount}
             disabled={status !== "editing"}
             onChange={(event) => { setAmount(event.target.value); setConfirmed(false); setError(""); }}
-            className="w-full bg-transparent px-4 py-4 text-xl font-bold text-white outline-none placeholder:text-slate-600 disabled:opacity-60"
+            className="w-full bg-transparent px-4 py-4 text-xl font-bold text-slate-900 outline-none placeholder:text-slate-600 disabled:opacity-60"
           />
         </div>
         <p className="mt-2 text-xs text-slate-500">Maximum ৳10,000.00 per transfer.</p>
       </div>
 
-      <div className="mt-7 rounded-2xl border border-white/10 bg-slate-950/35 p-5">
+      <div className="mt-7 rounded-2xl border border-blue-100 bg-white p-5">
         <div className="flex items-center justify-between gap-4 text-sm">
-          <span className="text-slate-400">Available now</span>
+          <span className="text-slate-500">Available now</span>
           <strong>{formatMoney(availableBalancePoisha)}</strong>
         </div>
         <div className="mt-4 flex items-center justify-between gap-4 text-sm">
-          <span className="text-slate-400">Transfer amount</span>
+          <span className="text-slate-500">Transfer amount</span>
           <strong>{amountPoisha ? formatMoney(amountPoisha) : "—"}</strong>
         </div>
-        <div className="mt-4 flex items-center justify-between gap-4 border-t border-white/10 pt-4 text-sm">
-          <span className="text-slate-400">Remaining available</span>
-          <strong className="text-emerald-300">{amountPoisha && amountPoisha <= availableBalancePoisha ? formatMoney(availableBalancePoisha - amountPoisha) : "—"}</strong>
+        <div className="mt-4 flex items-center justify-between gap-4 border-t border-blue-100 pt-4 text-sm">
+          <span className="text-slate-500">Remaining available</span>
+          <strong className="text-blue-700">{amountPoisha && amountPoisha <= availableBalancePoisha ? formatMoney(availableBalancePoisha - amountPoisha) : "—"}</strong>
         </div>
       </div>
 
-      <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.025] p-4 text-sm leading-6 text-slate-300">
+      <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-blue-100 bg-white p-4 text-sm leading-6 text-slate-600">
         <input
           type="checkbox"
           checked={confirmed}
           disabled={status !== "editing"}
           onChange={(event) => setConfirmed(event.target.checked)}
-          className="mt-1 h-4 w-4 shrink-0 accent-emerald-400"
+          className="mt-1 h-4 w-4 shrink-0 accent-blue-700"
         />
         <span>I confirmed the recipient email and amount. I understand that wallet transfers are immediate and simulated.</span>
       </label>
 
-      {error && <p role="alert" className="mt-5 rounded-xl border border-rose-400/20 bg-rose-400/10 p-4 text-sm text-rose-200">{error}</p>}
+      {error && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{error}</p>}
 
       <button
         type="submit"
         disabled={!canSubmit}
-        className="mt-7 w-full rounded-2xl bg-gradient-to-r from-emerald-300 to-teal-400 px-6 py-4 text-sm font-extrabold text-slate-950 shadow-xl shadow-emerald-950/25 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-7 w-full rounded-2xl bg-gradient-to-r from-blue-700 to-blue-600 px-6 py-4 text-sm font-extrabold text-white shadow-xl shadow-blue-900/10 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
       >
         {status === "submitting" ? "Confirming transfer…" : "Send wallet transfer →"}
       </button>

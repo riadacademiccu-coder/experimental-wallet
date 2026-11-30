@@ -68,10 +68,10 @@ const accountServices: Service[] = [
 function ServiceCard({ service }: { service: Service }) {
   const content = (
     <>
-      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-50 text-sky-700">
+      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
         <Icon name={service.icon} className="h-5 w-5" />
       </span>
-      <span className="mt-4 block text-sm font-bold text-[#172554]">{service.label}</span>
+      <span className="mt-4 block text-sm font-bold text-slate-900">{service.label}</span>
       <span className="mt-1.5 block text-xs leading-5 text-slate-500">{service.description}</span>
       <span className="mt-4 inline-flex items-center gap-1 text-[10px] font-bold text-slate-400">
         {service.href ? "View wallet history" : "Not available yet"}
@@ -83,7 +83,7 @@ function ServiceCard({ service }: { service: Service }) {
   return service.href ? (
     <Link
       href={service.href}
-      className="group rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_3px_12px_rgba(15,23,42,0.025)] transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-[0_8px_22px_rgba(14,165,233,0.07)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+      className="group rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_3px_12px_rgba(15,23,42,0.025)] transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[0_8px_22px_rgba(14,165,233,0.07)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
     >
       {content}
     </Link>
@@ -104,11 +104,11 @@ export default async function FirebaseServicesPage() {
   if (user.role === "ADMIN") redirect("/firebase-admin");
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-[#172554]">
-      <div className="mx-auto w-full max-w-5xl px-4 pb-32 pt-5 sm:px-6 sm:pt-8 lg:px-8">
+    <main className="min-h-screen bg-[#F8FAFC] text-slate-900 lg:pl-60">
+      <div className="mx-auto w-full max-w-5xl px-4 pb-32 pt-5 sm:px-6 sm:pt-8 lg:px-8 lg:pb-12">
         <header className="flex items-center justify-between gap-4">
           <Link href="/firebase-dashboard" className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-500 text-sm font-black text-white">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-700 text-sm font-black text-white">
               KB
             </span>
             <span>
@@ -119,15 +119,15 @@ export default async function FirebaseServicesPage() {
           <Link
             href="/firebase-profile"
             aria-label="Open profile and settings"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-sky-100 bg-sky-100 text-xs font-extrabold text-sky-700 transition hover:bg-sky-200"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-blue-100 bg-blue-100 text-xs font-extrabold text-blue-700 transition hover:bg-blue-200"
           >
             {user.fullName.trim().split(/\s+/).filter(Boolean).map((part) => part[0]).slice(0, 2).join("").toUpperCase() || "KB"}
           </Link>
         </header>
 
         <section className="mt-9">
-          <p className="text-xs font-bold uppercase tracking-[0.17em] text-sky-600">Explore</p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#172554]">More Services</h1>
+          <p className="text-xs font-bold uppercase tracking-[0.17em] text-blue-700">Explore</p>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">More Services</h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
             Browse wallet services. Features that are not connected to an existing service are clearly marked as unavailable.
           </p>
@@ -135,7 +135,7 @@ export default async function FirebaseServicesPage() {
 
         <section id="payments" aria-labelledby="payment-services-heading" className="mt-9 scroll-mt-6">
           <div className="flex items-center justify-between gap-3">
-            <h2 id="payment-services-heading" className="text-lg font-extrabold text-[#172554]">Payments</h2>
+            <h2 id="payment-services-heading" className="text-lg font-extrabold text-slate-900">Payments</h2>
             <span className="text-xs font-medium text-slate-400">3 services</span>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
@@ -147,7 +147,7 @@ export default async function FirebaseServicesPage() {
 
         <section aria-labelledby="account-services-heading" className="mt-9">
           <div className="flex items-center justify-between gap-3">
-            <h2 id="account-services-heading" className="text-lg font-extrabold text-[#172554]">Account &amp; Wallet</h2>
+            <h2 id="account-services-heading" className="text-lg font-extrabold text-slate-900">Account &amp; Wallet</h2>
             <span className="text-xs font-medium text-slate-400">5 services</span>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
@@ -157,9 +157,9 @@ export default async function FirebaseServicesPage() {
           </div>
         </section>
 
-        <div className="mt-8 rounded-2xl border border-sky-100 bg-sky-50/80 p-4">
+        <div className="mt-8 rounded-2xl border border-blue-100 bg-blue-50 p-4">
           <div className="flex items-start gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-sky-700">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-blue-700">
               <Icon name="shield" className="h-5 w-5" />
             </span>
             <p className="text-xs leading-5 text-slate-600">

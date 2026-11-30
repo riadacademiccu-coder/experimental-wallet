@@ -61,13 +61,13 @@ function formatDate(iso: string | null): string {
 function statusBadge(status: WithdrawalRecord["status"]): string {
   switch (status) {
     case "PENDING":
-      return "border-amber-400/20 bg-amber-400/10 text-amber-300";
+      return "border-amber-200 bg-amber-50 text-amber-800";
     case "APPROVED":
-      return "border-emerald-400/20 bg-emerald-400/10 text-emerald-300";
+      return "border-emerald-200 bg-emerald-50 text-emerald-700";
     case "REJECTED":
-      return "border-rose-400/20 bg-rose-400/10 text-rose-300";
+      return "border-rose-200 bg-rose-50 text-rose-700";
     default:
-      return "border-white/15 bg-white/5 text-slate-400";
+      return "border-blue-100 bg-white text-slate-500";
   }
 }
 
@@ -230,34 +230,34 @@ export default function WithdrawalsManager({
   return (
     <div className="space-y-7">
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-[26px] border border-amber-300/15 bg-gradient-to-br from-amber-300/[0.11] to-transparent p-6 backdrop-blur-xl">
-          <p className="text-sm font-semibold text-amber-200">Pending requests</p>
-          <p className="mt-4 text-4xl font-extrabold tabular-nums text-amber-300">{pending.length}{pendingLimitReached ? "+" : ""}</p>
-          <p className="mt-2 text-xs text-amber-100/60">Awaiting an admin decision</p>
+        <div className="rounded-[26px] border border-amber-200 bg-gradient-to-br from-amber-300/[0.11] to-transparent p-6 backdrop-blur-xl">
+          <p className="text-sm font-semibold text-amber-800">Pending requests</p>
+          <p className="mt-4 text-4xl font-extrabold tabular-nums text-amber-800">{pending.length}{pendingLimitReached ? "+" : ""}</p>
+          <p className="mt-2 text-xs text-amber-800">Awaiting an admin decision</p>
         </div>
-        <div className="rounded-[26px] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-xl">
-          <p className="text-sm font-semibold text-slate-300">Pending amount</p>
-          <p className="mt-4 text-3xl font-extrabold tabular-nums text-white">{formatMoney(pendingAmount)}</p>
+        <div className="rounded-[26px] border border-blue-100 bg-white p-6 backdrop-blur-xl">
+          <p className="text-sm font-semibold text-slate-600">Pending amount</p>
+          <p className="mt-4 text-3xl font-extrabold tabular-nums text-slate-900">{formatMoney(pendingAmount)}</p>
           <p className="mt-2 text-xs text-slate-500">Reserved across loaded requests</p>
         </div>
-        <div className="rounded-[26px] border border-emerald-400/15 bg-emerald-400/[0.045] p-6 backdrop-blur-xl">
-          <p className="text-sm font-semibold text-emerald-200">Approved</p>
-          <p className="mt-4 text-4xl font-extrabold tabular-nums text-emerald-300">{approvedCount}</p>
-          <p className="mt-2 text-xs text-emerald-100/60">In the recent loaded history</p>
+        <div className="rounded-[26px] border border-blue-200 bg-blue-50 p-6 backdrop-blur-xl">
+          <p className="text-sm font-semibold text-emerald-700">Approved</p>
+          <p className="mt-4 text-4xl font-extrabold tabular-nums text-blue-700">{approvedCount}</p>
+          <p className="mt-2 text-xs text-blue-700">In the recent loaded history</p>
         </div>
-        <div className="rounded-[26px] border border-rose-400/15 bg-rose-400/[0.045] p-6 backdrop-blur-xl">
-          <p className="text-sm font-semibold text-rose-200">Rejected</p>
-          <p className="mt-4 text-4xl font-extrabold tabular-nums text-rose-300">{rejectedCount}</p>
-          <p className="mt-2 text-xs text-rose-100/60">In the recent loaded history</p>
+        <div className="rounded-[26px] border border-rose-200 bg-rose-50 p-6 backdrop-blur-xl">
+          <p className="text-sm font-semibold text-rose-700">Rejected</p>
+          <p className="mt-4 text-4xl font-extrabold tabular-nums text-rose-700">{rejectedCount}</p>
+          <p className="mt-2 text-xs text-rose-700">In the recent loaded history</p>
         </div>
       </section>
 
-      <div className="rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.05] px-5 py-4 text-sm leading-6 text-slate-300">
-        <strong className="text-cyan-200">Simulated withdrawals only.</strong> Approving a request deducts held test funds; rejecting it returns held test funds to the user&apos;s available wallet. No actual cash is sent to the agent.
+      <div className="rounded-2xl border border-blue-200 bg-blue-50 px-5 py-4 text-sm leading-6 text-slate-600">
+        <strong className="text-blue-700">Simulated withdrawals only.</strong> Approving a request deducts held test funds; rejecting it returns held test funds to the user&apos;s available wallet. No actual cash is sent to the agent.
       </div>
 
       {pendingLimitReached && (
-        <div role="alert" className="rounded-2xl border border-amber-400/25 bg-amber-400/[0.09] px-5 py-4 text-sm text-amber-100">
+        <div role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-800">
           The pending queue has reached its 200-request display limit. The totals above may not include every pending request.
         </div>
       )}
@@ -265,7 +265,7 @@ export default function WithdrawalsManager({
       {(error || notice || needsRefresh) && (
         <div
           role={error || needsRefresh ? "alert" : "status"}
-          className={`rounded-2xl border p-5 text-sm leading-6 ${error || needsRefresh ? "border-amber-400/25 bg-amber-400/[0.09] text-amber-100" : "border-emerald-400/25 bg-emerald-400/[0.08] text-emerald-100"}`}
+          className={`rounded-2xl border p-5 text-sm leading-6 ${error || needsRefresh ? "border-amber-200 bg-amber-50 text-amber-800" : "border-blue-200 bg-blue-50 text-blue-700"}`}
         >
           <p>{error || notice || "Refresh to inspect the final request status."}</p>
           {needsRefresh && (
@@ -274,7 +274,7 @@ export default function WithdrawalsManager({
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="rounded-xl border border-amber-200/30 px-4 py-2 font-bold text-amber-100 transition hover:bg-white/10"
+                className="rounded-xl border border-amber-200 px-4 py-2 font-bold text-amber-800 transition hover:bg-blue-50"
               >
                 Refresh and inspect
               </button>
@@ -283,25 +283,25 @@ export default function WithdrawalsManager({
         </div>
       )}
 
-      <section className="overflow-hidden rounded-[30px] border border-white/10 bg-white/[0.045] p-5 shadow-2xl shadow-black/10 backdrop-blur-xl sm:p-7">
+      <section className="overflow-hidden rounded-[30px] border border-blue-100 bg-white p-5 shadow-lg shadow-blue-950/5 backdrop-blur-xl sm:p-7">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.17em] text-emerald-300">Review workspace</p>
+            <p className="text-xs font-bold uppercase tracking-[0.17em] text-blue-700">Review workspace</p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight">Withdrawal requests</h2>
-            <p className="mt-2 text-xs leading-6 text-slate-400">
+            <p className="mt-2 text-xs leading-6 text-slate-500">
               Pending queue plus the 60 most recent requests. Refresh to load changes from another admin.
             </p>
           </div>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="self-start rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+            className="self-start rounded-2xl border border-blue-100 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-blue-50"
           >
             ↻ Refresh queue
           </button>
         </div>
 
-        <div className="mt-7 flex flex-col gap-4 border-b border-white/10 pb-6 xl:flex-row xl:items-center xl:justify-between">
+        <div className="mt-7 flex flex-col gap-4 border-b border-blue-100 pb-6 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex flex-wrap items-center gap-2" aria-label="Request filters">
             {([
               ["PENDING", `Pending (${pending.length})`],
@@ -314,7 +314,7 @@ export default function WithdrawalsManager({
                 onClick={() => { setFilter(value); cancelReview(); }}
                 aria-pressed={filter === value}
                 disabled={working}
-                className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 ${filter === value ? "bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-400/10" : "border border-white/10 bg-white/[0.045] text-slate-300 hover:bg-white/10"}`}
+                className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 ${filter === value ? "bg-blue-700 text-white shadow-lg shadow-blue-900/10" : "border border-blue-100 bg-white text-slate-600 hover:bg-blue-50"}`}
               >
                 {label}
               </button>
@@ -327,17 +327,17 @@ export default function WithdrawalsManager({
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search name, agent or request ID"
-              className="w-full rounded-2xl border border-white/10 bg-[#0b1727] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-400/50 focus:ring-4 focus:ring-emerald-400/10"
+              className="w-full rounded-2xl border border-blue-100 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-blue-300 focus:ring-4 focus:ring-blue-200"
             />
           </label>
         </div>
 
         <div className="mt-6 space-y-4">
           {visibleWithdrawals.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-white/15 p-12 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-400/10 text-2xl text-emerald-300">✓</div>
+            <div className="rounded-2xl border border-dashed border-blue-100 p-12 text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-2xl text-emerald-700">✓</div>
               <h3 className="mt-5 text-lg font-bold">No matching withdrawal requests</h3>
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-2 text-sm text-slate-500">
                 {pending.length === 0 && filter === "PENDING"
                   ? "There are no pending requests in the loaded queue."
                   : "Try another filter or search phrase."}
@@ -349,7 +349,7 @@ export default function WithdrawalsManager({
             const selected = selection?.id === request.id ? selection : null;
             const cannotReview = working || needsRefresh || request.amountPoisha <= 0;
             return (
-              <article key={request.id} className="rounded-[25px] border border-white/10 bg-[#0b1727]/85 p-5 transition hover:border-white/15 sm:p-6">
+              <article key={request.id} className="rounded-[25px] border border-blue-100 bg-white p-5 transition hover:border-blue-100 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -358,38 +358,38 @@ export default function WithdrawalsManager({
                       </span>
                       <span className="text-xs text-slate-500">{formatDate(request.createdAt)}</span>
                     </div>
-                    <h3 className="break-words text-lg font-bold text-white">{request.userName}</h3>
-                    {request.userEmail && <p className="break-all text-xs text-slate-400">{request.userEmail}</p>}
+                    <h3 className="break-words text-lg font-bold text-slate-900">{request.userName}</h3>
+                    {request.userEmail && <p className="break-all text-xs text-slate-500">{request.userEmail}</p>}
                     <p className="break-all text-xs text-slate-500">User ID: {request.userId}</p>
                   </div>
                   <div className="text-left sm:text-right">
                     <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">Request amount</p>
-                    <p className={`mt-2 text-3xl font-black tabular-nums tracking-tight ${request.amountPoisha > 0 ? "text-white" : "text-rose-300"}`}>
+                    <p className={`mt-2 text-3xl font-black tabular-nums tracking-tight ${request.amountPoisha > 0 ? "text-slate-900" : "text-rose-700"}`}>
                       {request.amountPoisha > 0 ? formatMoney(request.amountPoisha) : "Invalid amount"}
                     </p>
                     <p className="mt-1 text-xs text-slate-500">Simulated BDT withdrawal</p>
                   </div>
                 </div>
 
-                <div className="mt-5 grid gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.035] p-4 text-sm sm:grid-cols-2">
+                <div className="mt-5 grid gap-3 rounded-2xl border border-blue-100 bg-white p-4 text-sm sm:grid-cols-2">
                   <div>
                     <p className="text-xs text-slate-500">Selected agent</p>
-                    <p className="mt-1 font-semibold text-slate-200">{request.agentName}</p>
+                    <p className="mt-1 font-semibold text-slate-700">{request.agentName}</p>
                   </div>
                   <div>
                     <p className="text-xs text-slate-500">Request reference</p>
-                    <p className="mt-1 break-all font-mono text-xs text-emerald-300">{request.id}</p>
+                    <p className="mt-1 break-all font-mono text-xs text-blue-700">{request.id}</p>
                   </div>
                   {request.status !== "PENDING" && (
                     <>
                       <div>
                         <p className="text-xs text-slate-500">Reviewed</p>
-                        <p className="mt-1 text-slate-200">{formatDate(request.reviewedAt)}</p>
+                        <p className="mt-1 text-slate-700">{formatDate(request.reviewedAt)}</p>
                       </div>
                       {request.reviewReason && (
                         <div>
                           <p className="text-xs text-slate-500">Review reason</p>
-                          <p className="mt-1 whitespace-pre-wrap break-words text-slate-200">{request.reviewReason}</p>
+                          <p className="mt-1 whitespace-pre-wrap break-words text-slate-700">{request.reviewReason}</p>
                         </div>
                       )}
                     </>
@@ -402,7 +402,7 @@ export default function WithdrawalsManager({
                       type="button"
                       disabled={cannotReview}
                       onClick={() => beginReview(request.id, "APPROVE")}
-                      className="rounded-2xl bg-emerald-400 px-5 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="rounded-2xl bg-blue-700 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       ✓ Approve
                     </button>
@@ -410,7 +410,7 @@ export default function WithdrawalsManager({
                       type="button"
                       disabled={cannotReview}
                       onClick={() => beginReview(request.id, "REJECT")}
-                      className="rounded-2xl border border-rose-300/25 bg-rose-400/[0.08] px-5 py-3 text-sm font-bold text-rose-200 transition hover:bg-rose-400/15 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-3 text-sm font-bold text-rose-700 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       ✕ Reject
                     </button>
@@ -418,17 +418,17 @@ export default function WithdrawalsManager({
                 )}
 
                 {selected && request.status === "PENDING" && (
-                  <form onSubmit={submitReview} className={`mt-6 rounded-2xl border p-5 ${selected.action === "APPROVE" ? "border-emerald-300/25 bg-emerald-400/[0.06]" : "border-rose-300/25 bg-rose-400/[0.06]"}`}>
-                    <h4 className="text-base font-extrabold text-white">
+                  <form onSubmit={submitReview} className={`mt-6 rounded-2xl border p-5 ${selected.action === "APPROVE" ? "border-blue-200 bg-blue-50" : "border-rose-200 bg-rose-50"}`}>
+                    <h4 className="text-base font-extrabold text-slate-900">
                       Confirm {selected.action === "APPROVE" ? "approval" : "rejection"}
                     </h4>
-                    <p className="mt-2 text-sm leading-6 text-slate-300">
+                    <p className="mt-2 text-sm leading-6 text-slate-600">
                       {selected.action === "APPROVE"
                         ? `Approve ${formatMoney(request.amountPoisha)} for ${request.userName}? The amount will be removed from held balance. No cash is sent to the agent.`
                         : `Reject ${formatMoney(request.amountPoisha)} for ${request.userName}? The reserved amount will be returned to the user's available balance.`}
                     </p>
 
-                    <label className="mt-5 block text-xs font-bold uppercase tracking-wider text-slate-300" htmlFor={`reason-${request.id}`}>
+                    <label className="mt-5 block text-xs font-bold uppercase tracking-wider text-slate-600" htmlFor={`reason-${request.id}`}>
                       {selected.action === "REJECT" ? "Rejection reason (required)" : "Review note (optional)"}
                     </label>
                     <textarea
@@ -439,16 +439,16 @@ export default function WithdrawalsManager({
                       disabled={working || needsRefresh}
                       onChange={(event) => setReason(event.target.value)}
                       placeholder={selected.action === "REJECT" ? "Explain why this withdrawal is being rejected (at least 5 characters)" : "Optional admin review note"}
-                      className="mt-2 w-full resize-y rounded-2xl border border-white/10 bg-[#07111f] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-emerald-400/50 focus:ring-4 focus:ring-emerald-400/10 disabled:opacity-50"
+                      className="mt-2 w-full resize-y rounded-2xl border border-blue-100 bg-white px-4 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-blue-300 focus:ring-4 focus:ring-blue-200 disabled:opacity-50"
                     />
                     <p className="mt-1 text-right text-xs text-slate-500">{reason.length}/300</p>
-                    <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm leading-6 text-slate-200">
+                    <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm leading-6 text-slate-700">
                       <input
                         type="checkbox"
                         checked={confirmed}
                         disabled={working || needsRefresh}
                         onChange={(event) => setConfirmed(event.target.checked)}
-                        className="mt-1 h-4 w-4 accent-emerald-400"
+                        className="mt-1 h-4 w-4 accent-blue-700"
                       />
                       I have checked this request and understand the held-balance change.
                     </label>
@@ -456,7 +456,7 @@ export default function WithdrawalsManager({
                       <button
                         type="submit"
                         disabled={working || needsRefresh || !confirmed || (selected.action === "REJECT" && reason.trim().length < 5)}
-                        className={`rounded-2xl px-5 py-3 text-sm font-extrabold transition disabled:cursor-not-allowed disabled:opacity-40 ${selected.action === "APPROVE" ? "bg-emerald-400 text-slate-950 hover:bg-emerald-300" : "bg-rose-400 text-slate-950 hover:bg-rose-300"}`}
+                        className={`rounded-2xl px-5 py-3 text-sm font-extrabold transition disabled:cursor-not-allowed disabled:opacity-40 ${selected.action === "APPROVE" ? "bg-blue-700 text-white hover:bg-blue-800" : "bg-rose-400 text-slate-950 hover:bg-rose-300"}`}
                       >
                         {working ? "Processing…" : selected.action === "APPROVE" ? "Confirm approval" : "Confirm rejection"}
                       </button>
@@ -464,7 +464,7 @@ export default function WithdrawalsManager({
                         type="button"
                         disabled={working}
                         onClick={cancelReview}
-                        className="rounded-2xl border border-white/15 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/10 disabled:opacity-40"
+                        className="rounded-2xl border border-blue-100 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-blue-50 disabled:opacity-40"
                       >
                         Cancel
                       </button>
@@ -477,9 +477,9 @@ export default function WithdrawalsManager({
         </div>
       </section>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-4 text-sm text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-100 bg-white px-5 py-4 text-sm text-slate-500">
         <p>All review decisions are recorded in Firebase and the admin audit log.</p>
-        <Link href="/firebase-admin/agents" className="font-bold text-emerald-300 transition hover:text-emerald-200">
+        <Link href="/firebase-admin/agents" className="font-bold text-blue-700 transition hover:text-blue-700">
           Manage withdrawal agents →
         </Link>
       </div>
