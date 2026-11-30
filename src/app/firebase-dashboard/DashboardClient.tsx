@@ -83,6 +83,7 @@ type NavigationItem = "home" | "accounts" | "transfer" | "payments" | "more";
 type Access = { status: "ACTIVE" | "FROZEN"; permissions: Permissions; role: "USER" };
 function allowedHref(href: string | undefined, access?: Access): boolean {
   if (!href) return false;
+  if (href === "/firebase-qr") return true; // Page shows separate send/receive restrictions.
   const keys: Record<string, ServiceKey> = { "/firebase-transfer": "transfer", "/firebase-deposit": "deposit", "/firebase-withdraw": "withdraw" };
   return !access || !keys[href] || canUseService(access, keys[href]);
 }
@@ -156,7 +157,7 @@ const quickActions: {
   { label: "Deposit", icon: "deposit", href: "/firebase-deposit" },
   { label: "Withdraw", icon: "withdraw", href: "/firebase-withdraw" },
   { label: "Transfer", icon: "transfer", href: "/firebase-transfer" },
-  { label: "Pay Bills", icon: "bill" },
+  { label: "Scan & Pay", icon: "qr", href: "/firebase-qr" },
 ];
 
 const services: {
@@ -167,7 +168,7 @@ const services: {
   { label: "Mobile Recharge", icon: "mobile" },
   { label: "Utility Bills", icon: "utility" },
   { label: "Card Management", icon: "card" },
-  { label: "QR Payment", icon: "qr" },
+  { label: "My QR / Pay", icon: "qr", href: "/firebase-qr" },
   { label: "Savings Account", icon: "savings" },
   { label: "Beneficiaries", icon: "beneficiaries" },
   { label: "Scheduled Payments", icon: "calendar" },
@@ -374,7 +375,7 @@ export default function DashboardClient({
                     {service.label}
                   </span>
                   <span className="mt-1 text-center text-[9px] font-medium text-slate-400">
-                    {service.href ? "View history" : "Not available"}
+                    {service.href === "/firebase-qr" ? "Open QR" : service.href ? "View history" : "Not available"}
                   </span>
                 </>
               );
