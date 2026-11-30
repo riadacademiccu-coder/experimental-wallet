@@ -256,6 +256,7 @@ export default async function FirebaseAdminDashboardPage() {
           </p>
           <nav aria-label="Admin sidebar" className="space-y-2">
             <Link href="/firebase-admin/analytics" className="flex items-center gap-3 rounded-2xl px-4 py-3.5 text-sm font-medium text-slate-600 hover:bg-white"><Icon name="activity" />Advanced Analytics</Link>
+            <Link href="/firebase-admin/banners" className="flex items-center gap-3 rounded-2xl px-4 py-3.5 text-sm font-medium text-slate-600 hover:bg-white"><Icon name="sparkles" />Banner Management</Link>
             <Link href="/firebase-admin/communications" className="flex items-center gap-3 rounded-2xl px-4 py-3.5 text-sm font-medium text-slate-600 hover:bg-white"><Icon name="receipt" />Notifications &amp; Announcements</Link>
             <Link
               href="/firebase-admin"
@@ -337,6 +338,7 @@ export default async function FirebaseAdminDashboardPage() {
             </div>
             <nav aria-label="Quick navigation" className="flex flex-wrap items-center gap-2">
               <Link href="/firebase-admin/analytics" className="rounded-xl bg-blue-700 px-4 py-2.5 text-xs font-bold text-white sm:text-sm">Analytics</Link>
+              <Link href="/firebase-admin/banners" className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-bold text-blue-700 sm:text-sm">Banners</Link>
               <Link href="/firebase-admin/communications" className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-bold text-blue-700 sm:text-sm">Notifications</Link>
               <Link href="/firebase-admin/withdrawals" className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 sm:text-sm">
                 Withdrawal queue
