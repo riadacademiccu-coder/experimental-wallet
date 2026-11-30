@@ -3,7 +3,7 @@ export const SERVICE_KEYS = ["transfer", "receive", "deposit", "withdraw", "edit
 export type ServiceKey = typeof SERVICE_KEYS[number];
 export type Permissions = Record<ServiceKey, boolean>;
 export type AccountStatus = "ACTIVE" | "FROZEN" | "SUSPENDED";
-export const LIVE_SERVICES = ["transfer", "receive", "deposit", "withdraw", "edit_profile"] as const;
+export const LIVE_SERVICES = ["transfer", "receive", "deposit", "withdraw", "edit_profile", "qr_payment", "qr_receive"] as const;
 export const DEFAULT_PERMISSIONS: Readonly<Permissions> = Object.freeze({
   transfer: true, receive: true, deposit: true, withdraw: true, edit_profile: true,
   qr_payment: false, qr_receive: false, statement: false,
@@ -33,9 +33,12 @@ export function sessionIsCurrent(profile: unknown, authTime: unknown): boolean {
 export function canUseService(profile: unknown, key: ServiceKey): boolean {
   const p = record(profile);
   if (!p || p.status !== "ACTIVE" || (p.role !== "USER" && p.role !== "ADMIN")) return false;
-  // Future features cannot be enabled in Phase 1.
-  if (key === "qr_payment" || key === "qr_receive" || key === "statement") return false;
-  return normalizePermissions(p.permissions)[key];
+  // QR permissions are additive; they must not bypass ordinary transfer restrictions.
+  if (key === "statement") return false;
+  const permissions = normalizePermissions(p.permissions);
+  if (key === "qr_payment") return p.role === "USER" && permissions.transfer && permissions.qr_payment;
+  if (key === "qr_receive") return p.role === "USER" && permissions.receive && permissions.qr_receive;
+  return permissions[key];
 }
 export function restrictedMessage(): string {
   return "This service is temporarily restricted. Contact your administrator if you need assistance.";

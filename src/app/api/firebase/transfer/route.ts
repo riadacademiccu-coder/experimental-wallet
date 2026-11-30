@@ -1,3 +1,5 @@
+import { ACCOUNT_NUMBER } from "@/lib/firebase/account-number";
+import { findQrRecipient } from "@/lib/firebase/qr-server";
 import { queueAlert, money } from "@/lib/firebase/communication";
 import { canUseService, sessionIsCurrent, restrictedMessage } from "@/lib/firebase/access-policy";
 import { NextRequest, NextResponse } from "next/server";
@@ -53,12 +55,12 @@ export async function POST(request: NextRequest) {
     return reject("Invalid request data.", 400);
   }
 
-  const { recipientEmail, amountPoisha, operationId } = payload;
-  if (
-    typeof recipientEmail !== "string" ||
-    recipientEmail.length > 254 ||
-    !EMAIL_PATTERN.test(recipientEmail.trim())
-  ) {
+  const { recipientEmail, recipientAccountNumber, amountPoisha, operationId, recipientName } = payload;
+  const qr = recipientAccountNumber !== undefined;
+  if (qr) {
+    if (recipientEmail !== undefined || typeof recipientAccountNumber !== "string" || !ACCOUNT_NUMBER.test(recipientAccountNumber) || typeof recipientName !== "string" || !recipientName || recipientName.length > 200) return reject("Verify a valid QR recipient first.", 400);
+    if (!canUseService(user, "qr_payment")) return reject(restrictedMessage(), 403);
+  } else if (typeof recipientEmail !== "string" || recipientEmail.length > 254 || !EMAIL_PATTERN.test(recipientEmail.trim())) {
     return reject("Enter a valid recipient email address.", 400);
   }
   if (
@@ -73,29 +75,27 @@ export async function POST(request: NextRequest) {
     return reject("Invalid operation ID.", 400);
   }
 
-  const normalizedEmail = recipientEmail.trim().toLowerCase();
-  if (normalizedEmail === user.email.toLowerCase()) {
-    return reject("You cannot transfer to yourself.", 400);
-  }
-
-  // Resolve an email to a Firebase UID on the trusted server; the browser
-  // receives no user list or permission to query other user profiles.
+  let normalizedEmail = typeof recipientEmail === "string" ? recipientEmail.trim().toLowerCase() : "";
+  if (!qr && normalizedEmail === user.email.toLowerCase()) return reject("You cannot transfer to yourself.", 400);
+  const db = getAdminDb();
   let recipientUid: string;
   try {
-    const recipientAuth = await getAdminAuth().getUserByEmail(normalizedEmail);
-    if (
-      recipientAuth.disabled ||
-      !recipientAuth.emailVerified ||
-      recipientAuth.uid === user.uid
-    ) {
-      return reject("The recipient cannot receive transfers.", 409);
+    if (qr) {
+      const found = await findQrRecipient(db, user, recipientAccountNumber as string, "pay");
+      if (found.kind === "limited") return reject("Too many QR attempts. Try again in a minute.", 429);
+      if (found.kind !== "ok" || found.target.fullName !== recipientName) return reject("Recipient cannot receive QR payments. Verify again.", 409);
+      recipientUid = found.target.uid;
+      const auth = await getAdminAuth().getUser(recipientUid);
+      if (auth.disabled || !auth.emailVerified || auth.uid !== recipientUid) return reject("Recipient cannot receive QR payments.", 409);
+      normalizedEmail = auth.email ?? "";
+    } else {
+      const auth = await getAdminAuth().getUserByEmail(normalizedEmail);
+      if (auth.disabled || !auth.emailVerified || auth.uid === user.uid) return reject("The recipient cannot receive transfers.", 409);
+      recipientUid = auth.uid;
     }
-    recipientUid = recipientAuth.uid;
-  } catch {
-    return reject("The recipient cannot receive transfers.", 409);
-  }
+  } catch { return reject("The recipient cannot receive transfers.", 409); }
+  if (recipientUid === user.uid) return reject("You cannot transfer to yourself.", 400);
 
-  const db = getAdminDb();
   const senderProfileRef = db.collection("profiles").doc(user.uid);
   const recipientProfileRef = db.collection("profiles").doc(recipientUid);
   const senderAccountRef = db.collection("accounts").doc(user.uid);
@@ -138,6 +138,7 @@ export async function POST(request: NextRequest) {
         senderProfile?.role !== "USER" ||
         senderProfile?.status !== "ACTIVE" ||
         !canUseService(senderProfile, "transfer") ||
+        (qr && !canUseService(senderProfile, "qr_payment")) ||
         !sessionIsCurrent(senderProfile, user.authTime)
       ) {
         throw new Error("Sender account is not eligible.");
@@ -151,6 +152,7 @@ export async function POST(request: NextRequest) {
           previous?.to_user_id === recipientUid &&
           previous?.amount_poisha === amountPoisha &&
           previous?.status === "COMPLETED" &&
+          (previous?.channel === "QR") === qr &&
           existingOutgoingDoc.exists &&
           existingIncomingDoc.exists &&
           existingOutgoingDoc.data()?.user_id === user.uid &&
@@ -170,7 +172,8 @@ export async function POST(request: NextRequest) {
         recipientProfile?.user_id !== recipientUid ||
         recipientProfile?.role !== "USER" ||
         recipientProfile?.status !== "ACTIVE" ||
-        !canUseService(recipientProfile, "receive")
+        !canUseService(recipientProfile, "receive") ||
+        (qr && (!canUseService(recipientProfile, "qr_receive") || recipientProfile?.account_number !== recipientAccountNumber || (typeof recipientProfile?.full_name === "string" ? recipientProfile.full_name : "Customer") !== recipientName))
       ) {
         throw new Error("Recipient is not eligible.");
       }
@@ -208,6 +211,10 @@ export async function POST(request: NextRequest) {
         throw new Error("Recipient balance limit exceeded.");
       }
 
+      if (qr) {
+        const index = await tx.get(db.collection("wallet_account_numbers").doc(recipientAccountNumber as string));
+        if (index.data()?.user_id !== recipientUid) throw new Error("QR account mapping changed.");
+      }
       tx.update(senderAccountRef, {
         available_balance_poisha: nextSenderAvailable,
         updated_at: FieldValue.serverTimestamp(),
@@ -222,6 +229,7 @@ export async function POST(request: NextRequest) {
         amount_poisha: amountPoisha,
         status: "COMPLETED",
         currency: "BDT",
+        ...(qr ? { channel: "QR", recipient_account_number: recipientAccountNumber } : {}),
         created_at: FieldValue.serverTimestamp(),
       });
       tx.create(outgoingRef, {
@@ -229,10 +237,11 @@ export async function POST(request: NextRequest) {
         type: "TRANSFER_OUT",
         amount_poisha: amountPoisha,
         status: "COMPLETED",
-        description: "Wallet transfer sent",
+        description: qr ? "QR payment sent" : "Wallet transfer sent",
+        ...(qr ? { channel: "QR" } : {}),
         reference: operationId,
         counterparty_user_id: recipientUid,
-        counterparty_email: normalizedEmail,
+        ...(qr ? {} : { counterparty_email: normalizedEmail }),
         created_at: FieldValue.serverTimestamp(),
       });
       tx.create(incomingRef, {
@@ -240,14 +249,15 @@ export async function POST(request: NextRequest) {
         type: "TRANSFER_IN",
         amount_poisha: amountPoisha,
         status: "COMPLETED",
-        description: "Wallet transfer received",
+        description: qr ? "QR payment received" : "Wallet transfer received",
+        ...(qr ? { channel: "QR" } : {}),
         reference: operationId,
         counterparty_user_id: user.uid,
-        counterparty_email: user.email,
+        ...(qr ? {} : { counterparty_email: user.email }),
         created_at: FieldValue.serverTimestamp(),
       });
-      queueAlert(tx, db, user.uid, `sent-${operationId}`, "Money sent", `${money(amountPoisha)} transferred successfully.`);
-      queueAlert(tx, db, recipientUid, `received-${operationId}`, "Money received", `${money(amountPoisha)} received in your wallet.`);
+      queueAlert(tx, db, user.uid, `sent-${operationId}`, qr ? "QR payment sent" : "Money sent", `${money(amountPoisha)} transferred successfully.`);
+      queueAlert(tx, db, recipientUid, `received-${operationId}`, qr ? "QR payment received" : "Money received", `${money(amountPoisha)} received in your wallet.`);
       return { alreadySubmitted: false };
     });
 

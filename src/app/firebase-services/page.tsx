@@ -31,7 +31,8 @@ const paymentServices: Service[] = [
   },
   {
     label: "QR Payment",
-    description: "Pay at supported merchants.",
+    description: "Send or receive internal wallet payments.",
+    href: "/firebase-qr",
     icon: "qr",
   },
 ];
@@ -74,7 +75,7 @@ function ServiceCard({ service }: { service: Service }) {
       <span className="mt-4 block text-sm font-bold text-slate-900">{service.label}</span>
       <span className="mt-1.5 block text-xs leading-5 text-slate-500">{service.description}</span>
       <span className="mt-4 inline-flex items-center gap-1 text-[10px] font-bold text-slate-400">
-        {service.href ? "View wallet history" : "Not available yet"}
+        {service.href === "/firebase-qr" ? "Open QR service" : service.href ? "View wallet history" : "Not available yet"}
         {service.href && <Icon name="arrowRight" className="h-3.5 w-3.5" />}
       </span>
     </>
