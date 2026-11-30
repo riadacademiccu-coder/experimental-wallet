@@ -1,3 +1,4 @@
+import { ensureAccountNumber } from "@/lib/firebase/account-number";
 import CustomerControls from "./CustomerControls";
 import { normalizePermissions } from "@/lib/firebase/access-policy";
 
@@ -110,6 +111,9 @@ export default async function FirebaseAdminUserDetailsPage({
   const validAccount =
     accountSnapshot.exists && account?.user_id === id;
 
+  let accountNumber: string | undefined;
+  if(validAccount&&profile.role==="USER")try{accountNumber=await ensureAccountNumber(db,id,admin);}catch{/* Keep management available. */}
+
   const transactionSnapshot = await db
     .collection("transactions")
     .where("user_id", "==", id)
@@ -219,10 +223,10 @@ export default async function FirebaseAdminUserDetailsPage({
 
             <div>
               <p className="text-xs uppercase tracking-wider text-slate-500">
-                Firebase User ID
+                Wallet account number
               </p>
               <p className="mt-2 break-all font-mono text-xs text-slate-600">
-                {id}
+                {accountNumber??"Unavailable"}
               </p>
             </div>
           </div>
@@ -278,7 +282,7 @@ export default async function FirebaseAdminUserDetailsPage({
           <Link href={`/firebase-admin/audit?customer=${encodeURIComponent(id)}`} className="rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-blue-700">Recent customer audit logs</Link>
           <Link href="/firebase-admin/email-verification" className="rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-blue-700">Email verification</Link>
         </div>
-        {role === "USER" && <Link href={`/firebase-admin/communications?uid=${encodeURIComponent(id)}`} className="mb-4 inline-flex rounded-xl border border-blue-200 bg-blue-50 px-5 py-3 text-sm font-bold text-blue-700 hover:bg-blue-100">Send customer notification</Link>}
+        {role === "USER" && accountNumber && <Link href={`/firebase-admin/communications?account=${encodeURIComponent(accountNumber)}`} className="mb-4 inline-flex rounded-xl border border-blue-200 bg-blue-50 px-5 py-3 text-sm font-bold text-blue-700 hover:bg-blue-100">Send customer notification</Link>}
         {role === "USER" && <CustomerControls key={id} uid={id} initialStatus={status} initialPermissions={normalizePermissions(profile.permissions)} />}
         {role !== "USER" && <p className="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">Customer restrictions cannot be applied to administrator accounts.</p>}
 

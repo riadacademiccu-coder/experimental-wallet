@@ -1,3 +1,4 @@
+import { reserveNumber } from "@/lib/firebase/account-number";
 import { DEFAULT_PERMISSIONS } from "@/lib/firebase/access-policy";
 
 import { NextRequest, NextResponse } from "next/server";
@@ -89,6 +90,13 @@ export async function POST(request: NextRequest) {
       const profileSnapshot = await transaction.get(profileRef);
       const accountSnapshot = await transaction.get(accountRef);
 
+      const existingProfile=profileSnapshot.data();
+      let accountNumber: string | undefined;
+      if (!profileSnapshot.exists || (existingProfile?.role === "USER" && existingProfile.user_id === uid)) {
+        accountNumber=await reserveNumber(db,transaction,uid,existingProfile?.account_number,number=>{
+          if(profileSnapshot.exists)transaction.update(profileRef,{account_number:number});
+        });
+      }
       // Never overwrite an existing profile or balance.
       if (!profileSnapshot.exists) {
         transaction.create(profileRef, {
@@ -98,6 +106,7 @@ export async function POST(request: NextRequest) {
           role: "USER",
           status: "ACTIVE",
           permissions: { ...DEFAULT_PERMISSIONS },
+          account_number: accountNumber!,
           created_at: FieldValue.serverTimestamp(),
         });
       }
