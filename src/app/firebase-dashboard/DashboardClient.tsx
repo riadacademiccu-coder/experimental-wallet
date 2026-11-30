@@ -185,6 +185,7 @@ function getInitials(name: string) {
 
 type DashboardClientProps = {
   fullName: string;
+  accountNumber?: string;
   availableBalance: string;
   currency: string;
   status: "ACTIVE" | "FROZEN";
@@ -196,9 +197,10 @@ type DashboardClientProps = {
 export default function DashboardClient({
   fullName,
   availableBalance,
-  currency, status, permissions, recentUnread, announcement,
+  currency, status, permissions, recentUnread, announcement, accountNumber,
 }: DashboardClientProps) {
   const [balanceVisible, setBalanceVisible] = useState(true);
+  const [copied,setCopied]=useState(false);
   const firstName = fullName.trim().split(/\s+/)[0] || "there";
   const initials = getInitials(fullName);
   const access: Access = { status, permissions, role: "USER" };
@@ -278,6 +280,9 @@ export default function DashboardClient({
                 <div>
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-800">Kids Bank Ltd</p>
                   <p className="mt-1 text-xs font-medium text-slate-500">Member wallet · {currency}</p>
+                  <p className="mt-3 text-xs font-semibold text-slate-600">Account number</p>
+                  <p className="font-mono text-sm font-bold text-blue-800">{accountNumber ?? "Temporarily unavailable"}</p>
+                  {accountNumber&&<button type="button" className="mt-1 text-xs font-bold text-blue-700 underline" onClick={async()=>{try{await navigator.clipboard.writeText(accountNumber);setCopied(true);}catch{setCopied(false);}}}>{copied?"Copied":"Copy account number"}</button>}
                 </div>
                 <span className={`inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-bold ${status === "FROZEN" ? "text-amber-800" : "text-emerald-700"}`}>
                   <span className={`h-1.5 w-1.5 rounded-full ${status === "FROZEN" ? "bg-amber-500" : "bg-emerald-600"}`} />

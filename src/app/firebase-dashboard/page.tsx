@@ -1,3 +1,4 @@
+import { ensureAccountNumber } from "@/lib/firebase/account-number";
 import { getInbox, type Notice } from "@/lib/firebase/communication";
 import { canSignIn, normalizePermissions } from "@/lib/firebase/access-policy";
 import Link from "next/link";
@@ -75,6 +76,8 @@ export default async function FirebaseDashboardPage() {
       ? account.currency
       : "BDT";
 
+  let accountNumber: string | undefined;
+  try { accountNumber = await ensureAccountNumber(db,user.uid,user); } catch { /* Account-number outage must not block wallet. */ }
   let notices: Notice[] | undefined;
   try { notices = await getInbox(user.uid,user.status); } catch { /* Inbox outage must not block wallet access. */ }
   const announcement = notices?.find(n => n.source === "announcement" && !n.read);
@@ -82,6 +85,7 @@ export default async function FirebaseDashboardPage() {
     <DashboardClient
       recentUnread={notices?.filter(n => !n.read).length}
       announcement={announcement ? { title: announcement.title, message: announcement.message } : undefined}
+      accountNumber={accountNumber}
       fullName={fullName}
       availableBalance={formatMoney(account.available_balance_poisha)}
       currency={currency}

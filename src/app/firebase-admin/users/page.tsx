@@ -1,3 +1,4 @@
+import { ensureAccountNumber } from "@/lib/firebase/account-number";
 
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -50,7 +51,7 @@ function getStatusStyle(status: string) {
   }
 }
 
-export default async function FirebaseAdminUsersPage() {
+export default async function FirebaseAdminUsersPage({searchParams}:{searchParams:Promise<{after?:string}>}) {
   const admin = await getCurrentWalletUser();
 
   if (!admin) {
@@ -63,14 +64,18 @@ export default async function FirebaseAdminUsersPage() {
 
   const db = getAdminDb();
 
-  const profilesSnapshot = await db
-    .collection("profiles")
-    .orderBy("created_at", "desc")
-    .limit(30)
-    .get();
+  const params=await searchParams;
+  let query=db.collection("profiles").orderBy("created_at","desc");
+  if(typeof params.after==="string" && /^[a-zA-Z0-9_-]{1,128}$/.test(params.after)){
+    const cursor=await db.collection("profiles").doc(params.after).get();
+    if(cursor.exists && cursor.data()?.created_at)query=query.startAfter(cursor);
+  }
+  const profilesSnapshot=await query.limit(31).get();
+  const pageDocs=profilesSnapshot.docs.slice(0,30);
+  const nextId=profilesSnapshot.size>30?pageDocs[29]?.id:undefined;
 
   const users = await Promise.all(
-    profilesSnapshot.docs.map(async (profileDoc) => {
+    pageDocs.map(async (profileDoc) => {
       const profile = profileDoc.data();
 
       const accountSnapshot = await db
@@ -84,7 +89,10 @@ export default async function FirebaseAdminUsersPage() {
         accountSnapshot.exists &&
         account?.user_id === profileDoc.id;
 
+      let accountNumber: string | undefined;
+      if(validAccount&&profile.role==="USER")try{accountNumber=await ensureAccountNumber(db,profileDoc.id,admin);}catch{/* Keep management available. */}
       return {
+        accountNumber,
         id: profileDoc.id,
         fullName:
           typeof profile.full_name === "string"
@@ -203,7 +211,7 @@ export default async function FirebaseAdminUsersPage() {
               {users.length}
             </p>
             <p className="mt-3 text-xs text-slate-500">
-              Latest 30 registered profiles
+              Up to 30 registered profiles per page
             </p>
           </div>
 
@@ -289,6 +297,7 @@ export default async function FirebaseAdminUsersPage() {
                         <p className="mt-2 text-xs text-slate-500">
                           Joined {user.createdAt}
                         </p>
+                        {user.role==="USER"&&<p className="mt-2 text-sm font-semibold text-blue-800">Account number: <span className="font-mono select-all">{user.accountNumber??"Unavailable"}</span></p>}
 
                         <div className="mt-3 flex flex-wrap gap-2">
                           <span
@@ -349,6 +358,7 @@ export default async function FirebaseAdminUsersPage() {
           )}
         </section>
 
+        <nav className="mt-5 flex gap-4 text-sm font-bold text-blue-700">{params.after&&<Link href="/firebase-admin/users">First page</Link>}{nextId&&<Link href={`/firebase-admin/users?after=${encodeURIComponent(nextId)}`}>Next customers →</Link>}</nav>
         <div className="mt-8">
           <Link
             href="/firebase-admin"

@@ -33,3 +33,14 @@ export function summarize(start:number,end:number,events:Event[]) {
   for(const e of events){const r=lookup.get(e.day);if(!r||!validAmount(e.amount)){invalid++;continue;} if(!Number.isSafeInteger(totals[e.kind].poisha+e.amount)){invalid++;continue;} for(const m of [r[e.kind],totals[e.kind]]){m.count++;m.poisha+=e.amount;}}
   return {rows,totals,invalid};
 }
+
+// Bounded compatibility path for Firestore environments without aggregation queries.
+export function sumWalletBalances(rows: {available_balance_poisha?:unknown;held_balance_poisha?:unknown}[]) {
+  let available=0,held=0;
+  for(const row of rows){
+    const a=row.available_balance_poisha,h=row.held_balance_poisha;
+    if(typeof a!=="number"||typeof h!=="number"||!Number.isSafeInteger(a)||!Number.isSafeInteger(h)||a<0||h<0||!Number.isSafeInteger(available+a)||!Number.isSafeInteger(held+h))throw Error("Invalid wallet balance record");
+    available+=a;held+=h;
+  }
+  return {available,held};
+}
