@@ -283,6 +283,7 @@ export default async function FirebaseAdminUserDetailsPage({
           <Link href="/firebase-admin/email-verification" className="rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-blue-700">Email verification</Link>
         </div>
         {role === "USER" && accountNumber && <Link href={`/firebase-admin/communications?account=${encodeURIComponent(accountNumber)}`} className="mb-4 inline-flex rounded-xl border border-blue-200 bg-blue-50 px-5 py-3 text-sm font-bold text-blue-700 hover:bg-blue-100">Send customer notification</Link>}
+        {role === "USER" && validAccount && <Link href={`/firebase-admin/users/${id}/statement`} className="mt-6 inline-flex rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white">Download customer PDF statement</Link>}
         {role === "USER" && <CustomerControls key={id} uid={id} initialStatus={status} initialPermissions={normalizePermissions(profile.permissions)} />}
         {role !== "USER" && <p className="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">Customer restrictions cannot be applied to administrator accounts.</p>}
 

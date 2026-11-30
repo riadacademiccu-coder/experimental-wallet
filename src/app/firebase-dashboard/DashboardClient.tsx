@@ -172,7 +172,7 @@ const services: {
   { label: "Savings Account", icon: "savings" },
   { label: "Beneficiaries", icon: "beneficiaries" },
   { label: "Scheduled Payments", icon: "calendar" },
-  { label: "Bank Statement", icon: "statement", href: "/firebase-transactions" },
+  { label: "Bank Statement", icon: "statement", href: "/firebase-statement" },
 ];
 
 function getInitials(name: string) {
@@ -375,7 +375,7 @@ export default function DashboardClient({
                     {service.label}
                   </span>
                   <span className="mt-1 text-center text-[9px] font-medium text-slate-400">
-                    {service.href === "/firebase-qr" ? "Open QR" : service.href ? "View history" : "Not available"}
+                    {service.href === "/firebase-qr" ? "Open QR" : service.href === "/firebase-statement" ? "PDF statement" : service.href ? "View history" : "Not available"}
                   </span>
                 </>
               );
