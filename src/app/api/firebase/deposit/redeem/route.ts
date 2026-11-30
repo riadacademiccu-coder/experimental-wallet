@@ -1,3 +1,4 @@
+import { queueAlert, money } from "@/lib/firebase/communication";
 import { canUseService, sessionIsCurrent, restrictedMessage } from "@/lib/firebase/access-policy";
 
 import { NextRequest, NextResponse } from "next/server";
@@ -228,6 +229,7 @@ export async function POST(request: NextRequest) {
         created_at: FieldValue.serverTimestamp(),
       });
 
+      queueAlert(transaction, db, user.uid, `deposit-${normalizedReference}`, "Test deposit completed", `${money(amountPoisha)} added to your wallet (simulated deposit).`);
       transaction.update(depositRef, {
         status: "USED",
         used_by: user.uid,

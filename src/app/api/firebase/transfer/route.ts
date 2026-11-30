@@ -1,3 +1,4 @@
+import { queueAlert, money } from "@/lib/firebase/communication";
 import { canUseService, sessionIsCurrent, restrictedMessage } from "@/lib/firebase/access-policy";
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
@@ -245,6 +246,8 @@ export async function POST(request: NextRequest) {
         counterparty_email: user.email,
         created_at: FieldValue.serverTimestamp(),
       });
+      queueAlert(tx, db, user.uid, `sent-${operationId}`, "Money sent", `${money(amountPoisha)} transferred successfully.`);
+      queueAlert(tx, db, recipientUid, `received-${operationId}`, "Money received", `${money(amountPoisha)} received in your wallet.`);
       return { alreadySubmitted: false };
     });
 

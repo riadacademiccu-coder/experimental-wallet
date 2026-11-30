@@ -1,3 +1,4 @@
+import { queueAlert, money } from "@/lib/firebase/communication";
 import { canUseService } from "@/lib/firebase/access-policy";
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
@@ -290,6 +291,7 @@ export async function POST(request: NextRequest) {
         created_at: FieldValue.serverTimestamp(),
       });
 
+      queueAlert(transaction, db, ownerId, `withdraw-review-${requestId}`, reviewAction === "APPROVE" ? "Withdrawal approved" : "Withdrawal rejected", reviewAction === "APPROVE" ? `${money(amountPoisha)} simulated withdrawal approved.` : `${money(amountPoisha)} returned to available balance.`);
       return {
         alreadyReviewed: false,
         requestId,

@@ -1,3 +1,4 @@
+import { queueAlert } from "@/lib/firebase/communication";
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 import { getAdminDb } from "@/lib/firebase/admin";
@@ -48,6 +49,7 @@ export async function POST(request: NextRequest) {
       const changed = updates.filter(([k]) => previous[k as ServiceKey] !== next[k as ServiceKey]);
       if (changed.length) {
         tx.update(targetRef, { permissions: next, updated_at: FieldValue.serverTimestamp() });
+        queueAlert(tx, db, targetUid, `permissions-${auditRef.id}`, "Service permissions updated", "An administrator updated your service permissions. Contact support for details.", "Account update");
         tx.create(auditRef, {
           actor_user_id: admin.uid, target_user_id: targetUid, action: "ADMIN_SET_USER_PERMISSIONS",
           previous_permissions: previous, new_permissions: next,

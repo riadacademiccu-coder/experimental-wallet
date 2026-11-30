@@ -1,3 +1,4 @@
+import { queueAlert } from "@/lib/firebase/communication";
 
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
@@ -184,6 +185,7 @@ export async function POST(request: NextRequest) {
         updated_at: FieldValue.serverTimestamp(),
       });
 
+      queueAlert(transaction, db, targetUid, `status-${auditRef.id}`, "Account status updated", `Your account status is now ${status.toLowerCase()}. Contact support for assistance.`, "Account update");
       transaction.create(auditRef, {
         actor_user_id: admin.uid,
         target_user_id: targetUid,

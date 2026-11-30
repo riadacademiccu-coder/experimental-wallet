@@ -1,5 +1,5 @@
-
 import "server-only";
+import { queueAlert, money } from "@/lib/firebase/communication";
 
 import { FieldValue } from "firebase-admin/firestore";
 import { getAdminDb } from "@/lib/firebase/admin";
@@ -218,6 +218,7 @@ export async function applyAdminWalletAdjustment(
       created_at: FieldValue.serverTimestamp(),
     });
 
+    queueAlert(transaction, db, input.targetUid, `adjust-${input.operationId}`, "Wallet balance adjusted", `${money(input.amountPoisha)} ${input.type === "CREDIT" ? "credited to" : "debited from"} your wallet by an administrator.`, "Account update");
     return {
       transactionId: input.operationId,
       alreadyApplied: false,

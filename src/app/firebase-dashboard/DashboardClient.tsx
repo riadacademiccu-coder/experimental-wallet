@@ -132,6 +132,7 @@ export function DashboardNavigation({ active, access }: { active: NavigationItem
           { label: "Deposit", href: "/firebase-deposit", icon: "deposit" },
           { label: "Withdraw", href: "/firebase-withdraw", icon: "withdraw" },
           { label: "Transactions", href: "/firebase-transactions", icon: "statement" },
+          { label: "Notifications", href: "/firebase-notifications", icon: "bell" },
           { label: "Profile", href: "/firebase-profile", icon: "user" },
         ].map((item) => !allowedHref(item.href, access) ? <span key={item.href} aria-disabled="true" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-400"><Icon name={item.icon as IconName} className="h-5 w-5"/>{item.label} · Restricted</span> : (
           <Link key={item.href} href={item.href} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-white hover:text-blue-700">
@@ -188,12 +189,14 @@ type DashboardClientProps = {
   currency: string;
   status: "ACTIVE" | "FROZEN";
   permissions: Permissions;
+  recentUnread?: number;
+  announcement?: { title: string; message: string };
 };
 
 export default function DashboardClient({
   fullName,
   availableBalance,
-  currency, status, permissions,
+  currency, status, permissions, recentUnread, announcement,
 }: DashboardClientProps) {
   const [balanceVisible, setBalanceVisible] = useState(true);
   const firstName = fullName.trim().split(/\s+/)[0] || "there";
@@ -215,15 +218,10 @@ export default function DashboardClient({
           </Link>
 
           <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              disabled
-              title="Notifications are not available yet"
-              aria-label="Notifications not available yet"
-              className="flex h-10 w-10 cursor-not-allowed items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400"
-            >
+            <Link href="/firebase-notifications" aria-label={recentUnread === undefined ? "Notifications" : `Notifications, ${recentUnread} recent unread`} className="relative flex h-10 w-10 items-center justify-center rounded-full border border-blue-200 bg-white text-blue-700 hover:bg-blue-50">
               <Icon name="bell" className="h-[18px] w-[18px]" />
-            </button>
+              {!!recentUnread && <span className="absolute -right-1 -top-1 rounded-full bg-blue-700 px-1.5 py-0.5 text-[10px] font-bold text-white">{recentUnread}</span>}
+            </Link>
             <Link
               href="/firebase-profile"
               aria-label="Open profile and settings"
@@ -233,6 +231,8 @@ export default function DashboardClient({
             </Link>
           </div>
         </header>
+        {announcement && <Link href="/firebase-notifications" className="mt-5 block rounded-2xl border border-blue-200 bg-[#EAF2FF] p-4"><p className="text-xs font-bold uppercase tracking-wide text-blue-700">Announcement</p><p className="mt-1 break-words font-bold text-slate-900">{announcement.title}</p><p className="mt-1 line-clamp-2 break-words text-sm text-slate-600">{announcement.message}</p><p className="mt-2 text-xs font-bold text-blue-700">Read in notifications →</p></Link>}
+
 
         <section className="mt-8 sm:mt-10">
           <p className="text-sm font-semibold text-slate-500">Your wallet at a glance</p>

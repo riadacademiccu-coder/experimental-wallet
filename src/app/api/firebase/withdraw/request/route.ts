@@ -1,3 +1,4 @@
+import { queueAlert, money } from "@/lib/firebase/communication";
 import { canUseService, sessionIsCurrent, restrictedMessage } from "@/lib/firebase/access-policy";
 
 import { NextRequest, NextResponse } from "next/server";
@@ -276,6 +277,7 @@ export async function POST(request: NextRequest) {
         created_at: FieldValue.serverTimestamp(),
       });
 
+      queueAlert(transaction, db, user.uid, `withdraw-request-${operationId}`, "Withdrawal requested", `${money(amountPoisha)} reserved pending review.`);
       return {
         requestId: operationId,
         alreadySubmitted: false,
