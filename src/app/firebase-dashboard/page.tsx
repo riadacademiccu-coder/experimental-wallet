@@ -1,3 +1,4 @@
+import { canSignIn, normalizePermissions } from "@/lib/firebase/access-policy";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -38,7 +39,7 @@ export default async function FirebaseDashboardPage() {
     !profileSnapshot.exists ||
     profile?.user_id !== user.uid ||
     profile?.role !== "USER" ||
-    profile?.status !== "ACTIVE" ||
+    !canSignIn(profile) ||
     !accountSnapshot.exists ||
     account?.user_id !== user.uid
   ) {
@@ -78,6 +79,8 @@ export default async function FirebaseDashboardPage() {
       fullName={fullName}
       availableBalance={formatMoney(account.available_balance_poisha)}
       currency={currency}
+      status={profile.status as "ACTIVE" | "FROZEN"}
+      permissions={normalizePermissions(profile.permissions)}
     />
   );
 }

@@ -1,3 +1,4 @@
+import { canUseService } from "@/lib/firebase/access-policy";
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 
@@ -215,7 +216,7 @@ export async function POST(request: NextRequest) {
           throw new ReviewError("User profile not found.");
         }
 
-        if (owner.role !== "USER" || owner.status !== "ACTIVE") {
+        if (owner.role !== "USER" || owner.status !== "ACTIVE" || !canUseService(owner, "withdraw")) {
           throw new ReviewError("User is not eligible for approval.");
         }
 

@@ -1,3 +1,4 @@
+import { canUseService, sessionIsCurrent, restrictedMessage } from "@/lib/firebase/access-policy";
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 
@@ -25,6 +26,8 @@ export async function PATCH(request: NextRequest) {
   if (!user) {
     return jsonError("Please sign in with an active, verified account.", 401);
   }
+
+  if (!canUseService(user, "edit_profile")) return jsonError(restrictedMessage(), 403);
 
   if (!(request.headers.get("content-type") ?? "").toLowerCase().includes("application/json")) {
     return jsonError("JSON request required.", 415);
@@ -71,6 +74,8 @@ export async function PATCH(request: NextRequest) {
         !snapshot.exists ||
         profile?.user_id !== user.uid ||
         profile?.status !== "ACTIVE" ||
+        !canUseService(profile, "edit_profile") ||
+        !sessionIsCurrent(profile, user.authTime) ||
         (profile?.role !== "USER" && profile?.role !== "ADMIN")
       ) {
         throw new Error("Profile is unavailable.");

@@ -1,3 +1,5 @@
+import CustomerControls from "./CustomerControls";
+import { normalizePermissions } from "@/lib/firebase/access-policy";
 
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -169,7 +171,7 @@ export default async function FirebaseAdminUserDetailsPage({
           </span>
 
           <h1 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Account <span className="text-blue-700">Details</span>
+            Customer <span className="text-blue-700">Control Panel</span>
           </h1>
 
           <p className="mt-4 text-sm leading-7 text-slate-500">
@@ -270,6 +272,14 @@ export default async function FirebaseAdminUserDetailsPage({
             </div>
           </div>
         </section>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          {validAccount && status === "ACTIVE" && <Link href={`/firebase-admin/users/${id}/balance`} className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white">Adjust balance</Link>}
+          <Link href={`/firebase-admin/audit?customer=${encodeURIComponent(id)}`} className="rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-blue-700">Recent customer audit logs</Link>
+          <Link href="/firebase-admin/email-verification" className="rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-blue-700">Email verification</Link>
+        </div>
+        {role === "USER" && <CustomerControls key={id} uid={id} initialStatus={status} initialPermissions={normalizePermissions(profile.permissions)} />}
+        {role !== "USER" && <p className="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">Customer restrictions cannot be applied to administrator accounts.</p>}
 
         <section className="mt-8 overflow-hidden rounded-[30px] border border-blue-100 bg-white backdrop-blur-xl">
           <div className="border-b border-blue-100 p-6 sm:p-8">

@@ -1,3 +1,4 @@
+import { canSignIn, canUseService } from "@/lib/firebase/access-policy";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Timestamp } from "firebase-admin/firestore";
@@ -22,7 +23,7 @@ export default async function FirebaseProfilePage() {
   const profileSnapshot = await getAdminDb().collection("profiles").doc(user.uid).get();
   const data = profileSnapshot.data();
 
-  if (!profileSnapshot.exists || data?.user_id !== user.uid || data.status !== "ACTIVE") {
+  if (!profileSnapshot.exists || data?.user_id !== user.uid || !canSignIn(data)) {
     redirect("/firebase-logout");
   }
 
@@ -75,7 +76,7 @@ export default async function FirebaseProfilePage() {
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)] lg:items-start">
           <section className="min-w-0">
-            <ProfileSettings initialFullName={name} email={user.email} />
+            <ProfileSettings initialFullName={name} email={user.email} canEdit={canUseService(data, "edit_profile")} />
           </section>
 
           <aside className="space-y-5">
@@ -89,7 +90,7 @@ export default async function FirebaseProfilePage() {
                 </div>
               </div>
               <div className="relative mt-7 flex flex-wrap gap-2">
-                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">Active account</span>
+                <span className={`rounded-full border px-3 py-1.5 text-xs font-bold ${data.status === "FROZEN" ? "border-amber-200 bg-amber-50 text-amber-800" : "border-emerald-200 bg-emerald-50 text-emerald-700"}`}>{data.status === "FROZEN" ? "Frozen account" : "Active account"}</span>
                 <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-bold text-slate-700">{user.role === "ADMIN" ? "Administrator" : "Wallet member"}</span>
               </div>
               {joined && <p className="relative mt-6 text-xs text-slate-600">Member since {joined}</p>}
@@ -104,7 +105,7 @@ export default async function FirebaseProfilePage() {
                 </div>
                 <div className="flex items-center justify-between gap-3 border-b border-blue-100 pb-4">
                   <span className="text-slate-500">Account status</span>
-                  <span className="font-bold text-emerald-700">Active</span>
+                  <span className={`font-bold ${data.status === "FROZEN" ? "text-amber-800" : "text-emerald-700"}`}>{data.status === "FROZEN" ? "Frozen" : "Active"}</span>
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-slate-500">Sign-in method</span>

@@ -338,7 +338,7 @@ export default async function FirebaseAdminUsersPage() {
                         href={`/firebase-admin/users/${user.id}`}
                         className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 to-blue-600 px-5 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-900/10 transition duration-300 hover:-translate-y-0.5 hover:brightness-110"
                       >
-                        View Details
+                        Manage Customer
                         <span aria-hidden="true">↗</span>
                       </Link>
                     </div>

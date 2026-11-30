@@ -10,9 +10,10 @@ import { firebaseAuth } from "@/lib/firebase/client";
 type Props = {
   initialFullName: string;
   email: string;
+  canEdit: boolean;
 };
 
-export default function ProfileSettings({ initialFullName, email }: Props) {
+export default function ProfileSettings({ initialFullName, email, canEdit }: Props) {
   const router = useRouter();
   const [fullName, setFullName] = useState(initialFullName);
   const [savedName, setSavedName] = useState(initialFullName);
@@ -31,7 +32,7 @@ export default function ProfileSettings({ initialFullName, email }: Props) {
 
   async function saveName(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (savingRef.current || !hasChanges) return;
+    if (!canEdit || savingRef.current || !hasChanges) return;
     setNameError("");
     setNameMessage("");
 
@@ -95,6 +96,7 @@ export default function ProfileSettings({ initialFullName, email }: Props) {
           <span className="rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700">Firebase secured</span>
         </div>
 
+        {!canEdit && <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">Profile editing has been restricted by your administrator.</p>}
         <div className="mt-8">
           <label htmlFor="profileFullName" className="mb-3 block text-sm font-semibold text-slate-700">Full name</label>
           <input
@@ -106,7 +108,7 @@ export default function ProfileSettings({ initialFullName, email }: Props) {
             minLength={2}
             maxLength={80}
             value={fullName}
-            disabled={saving}
+            disabled={saving || !canEdit}
             onChange={(event) => {
               setFullName(event.target.value);
               setNameMessage("");
@@ -133,12 +135,12 @@ export default function ProfileSettings({ initialFullName, email }: Props) {
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            disabled={saving || !hasChanges || !nameIsValid}
+            disabled={!canEdit || saving || !hasChanges || !nameIsValid}
             className="rounded-2xl bg-gradient-to-r from-blue-700 to-blue-600 px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-900/10 transition hover:from-blue-700 hover:to-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? "Saving..." : "Save changes"}
           </button>
-          {hasChanges && <button type="button" disabled={saving} onClick={() => { setFullName(savedName); setNameError(""); }} className="rounded-2xl border border-blue-100 px-5 py-3.5 text-sm font-bold text-slate-600 hover:bg-blue-50">Cancel</button>}
+          {hasChanges && <button type="button" disabled={saving || !canEdit} onClick={() => { setFullName(savedName); setNameError(""); }} className="rounded-2xl border border-blue-100 px-5 py-3.5 text-sm font-bold text-slate-600 hover:bg-blue-50">Cancel</button>}
         </div>
       </form>
 

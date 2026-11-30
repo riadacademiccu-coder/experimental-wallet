@@ -1,3 +1,4 @@
+import { canSignIn, sessionIsCurrent } from "@/lib/firebase/access-policy";
 
 import { NextRequest, NextResponse } from "next/server";
 import {
@@ -137,36 +138,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Only active accounts are allowed to sign in.
-    if (profile.status === "FROZEN") {
-      return errorResponse(
-        "Your account is currently frozen.",
-        403
-      );
+    // Frozen customers may sign in for read-only wallet access.
+    if (!canSignIn(profile)) {
+      return errorResponse("Your account is not permitted to sign in.", 403);
     }
-
-    if (profile.status === "SUSPENDED") {
-      return errorResponse(
-        "Your account is currently suspended.",
-        403
-      );
-    }
-
-    if (profile.status !== "ACTIVE") {
-      return errorResponse(
-        "Your account is not active.",
-        403
-      );
-    }
-
-    if (
-      profile.role !== "USER" &&
-      profile.role !== "ADMIN"
-    ) {
-      return errorResponse(
-        "Account permission verification failed.",
-        403
-      );
+    if (!sessionIsCurrent(profile, decodedToken.auth_time)) {
+      return errorResponse("Your previous session was revoked. Please sign in again.", 401);
     }
 
     const sessionCookie = await adminAuth.createSessionCookie(
